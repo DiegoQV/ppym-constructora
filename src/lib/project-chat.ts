@@ -3,6 +3,7 @@ import { services } from "@/data/services";
 import { stages } from "@/data/process";
 import { company } from "@/data/company";
 import { technicalEntity } from "@/data/navigation";
+import { techoPropioReply, type TechoPropioContext } from "@/lib/techo-propio-chat";
 
 // PPYM identifies the exteriors in Viviendas as works carried out under Techo Propio.
 export const techoPropioHomes = workCollections.find(collection => collection.name === "Viviendas")?.photos ?? [];
@@ -13,13 +14,15 @@ export const photos = workCollections.flatMap(collection => collection.photos);
 export type Reply = {
   text: string;
   photos?: string[];
+  links?: { label: string; href: string }[];
   contact?: boolean;
   directions?: boolean;
   registration?: "documents" | "review";
+  techoPropio?: TechoPropioContext;
 };
 export type Turn = Reply & { role: "user" | "assistant" };
 
-export const shortcuts = ["Ver viviendas", "Consultar servicios", "Cómo empezar", "Cómo llegar"];
+export const shortcuts = ["Módulos Techo Propio", "Requisitos Techo Propio", "Ver viviendas", "Consultar servicios", "Cómo empezar", "Cómo llegar"];
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const genericServiceTerms = new Set([
   "como", "construccion", "esta", "estan", "este", "esto", "hacer", "hago", "hola",
@@ -92,6 +95,8 @@ export function catalogReply(input: string, selected: string, history: readonly 
   if (location) return location;
 
   const query = normalize(input);
+  const housing = techoPropioReply(query, history.at(-1));
+  if (housing) return housing;
   const construction = /\b(?:construccion|construir|edificar|edificacion)\b/.test(query);
   const wantsPhotos = /\b(?:ver|muestra\w*|ensena\w*|fotos?|imagenes|galeria|ejemplos?)\b/.test(query);
   if (query === "consultar servicios" || query === "servicios") return { text: "Podemos ayudarte con:\n" + services.map(s => "• " + s.title).join("\n") };
@@ -105,7 +110,7 @@ export function catalogReply(input: string, selected: string, history: readonly 
   if (registration) return registration;
   if ((!construction || wantsPhotos) && /un (nivel|piso)|1 piso/.test(query)) {
     const item = techoPropioHomes.find(p => p.caption === "Vivienda de un nivel");
-    if (item) return { text: "Construimos esta vivienda de un nivel con el programa Techo Propio. " + accreditation, photos: [item.src] };
+    if (item) return { text: "Construimos esta vivienda de un nivel con el programa Techo Propio. " + accreditation, photos: [item.src], techoPropio: "program" };
   }
   if (/techo propio/.test(query) && !wantsPhotos) {
     return { text: accreditation + " ¿Te gustaría ver viviendas que construimos con el programa o contarnos qué necesitas para tu proyecto?" };
@@ -115,7 +120,7 @@ export function catalogReply(input: string, selected: string, history: readonly 
     : /casa|vivienda|fachada|foto|galeria|obra|techo propio/.test(query) ? workCollections[0] : null;
   if (collection && (!construction || wantsPhotos)) {
     const text = collection.photos === techoPropioHomes ? housingContext + " " + accreditation : collection.description;
-    return { text, photos: collection.photos.map(p => p.src) };
+    return { text, photos: collection.photos.map(p => p.src), techoPropio: collection.photos === techoPropioHomes ? "program" : undefined };
   }
   if (/proceso|empezar|iniciar/.test(query)) {
     return { text: "Empezamos con una consulta sobre tu proyecto y los documentos que tienes. Luego seguimos estas etapas: " + stages.slice(1).map(s => s.title.toLowerCase()).join(", ") + "." };

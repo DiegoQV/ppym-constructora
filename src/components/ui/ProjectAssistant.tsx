@@ -75,8 +75,10 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
     setTurns(history); setFailedPrompt(null); setHandoff(null);
     if (!retry) setDraft("");
     const catalog = catalogReply(text, selected, turns);
-    if (catalog.directions || local || shortcuts.includes(text)) {
+    const housingAnswer = catalog.techoPropio && !catalog.photos?.length;
+    if (catalog.directions || housingAnswer || local || shortcuts.includes(text)) {
       setTurns([...history, { role: "assistant", ...catalog }]);
+      if (housingAnswer) setSummary(previous => [previous, text].filter(Boolean).join("\n").slice(-800));
       return;
     }
     const controller = new AbortController();
@@ -91,7 +93,7 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
       if (!result.ok) throw new Error("unavailable");
       const reply = await result.json();
       if (pending.current !== controller) return;
-      setTurns([...history, { role: "assistant", text: reply.text, photos: reply.photos, contact: reply.contact, registration: catalog.registration }]);
+      setTurns([...history, { role: "assistant", text: reply.text, photos: reply.photos, contact: reply.contact, links: reply.links, techoPropio: reply.techoPropio ?? catalog.techoPropio, registration: catalog.registration }]);
       setSummary(reply.summary);
     } catch {
       if (pending.current !== controller) return;
@@ -160,6 +162,17 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
                     Cómo llegar en Google Maps
                     <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
                   </a>
+                )}
+                {!!turn.links?.length && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {turn.links.map(({ label, href }) => (
+                      <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                        className={chip + " inline-flex min-h-11 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"}>
+                        {label}
+                        <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+                      </a>
+                    ))}
+                  </div>
                 )}
                 {turn.contact && <button type="button" onClick={prepareContact} className={chip + " mt-3"}>Preparar consulta</button>}
               </div>

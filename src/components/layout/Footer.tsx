@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { company } from "@/data/company";
-import { navigation } from "@/data/navigation";
+import { navigation, technicalEntity } from "@/data/navigation";
 
 export function Footer() {
   return (
@@ -38,6 +38,16 @@ export function Footer() {
               <div><dt className="technical-label text-white">Razón social</dt><dd className="mt-1.5 max-w-[25ch] leading-5 text-white/85">{company.legalName}</dd></div>
               <div><dt className="technical-label text-white">RUC</dt><dd className="mt-1.5 text-white/85">{company.ruc}</dd></div>
               <div><dt className="technical-label text-white">Ubicación</dt><dd className="mt-1.5 leading-5 text-white/85">{company.city}, {company.region}, {company.country}</dd></div>
+              <div>
+                <dt className="technical-label text-white">{technicalEntity.label}</dt>
+                <dd className="mt-1.5 space-y-1 leading-5 text-white/85">
+                  <span className="block font-mono text-xs font-semibold text-technical-yellow">ET {technicalEntity.code}</span>
+                  <span className="block">Techo Propio · Ministerio de Vivienda</span>
+                  <a href={technicalEntity.lookupUrl} className="inline-block underline underline-offset-4 hover:text-technical-yellow focus-visible:outline-2 focus-visible:outline-technical-yellow">
+                    Consultar en {technicalEntity.issuer}
+                  </a>
+                </dd>
+              </div>
             </dl>
           </div>
         </div>

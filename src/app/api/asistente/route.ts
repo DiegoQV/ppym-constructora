@@ -2,13 +2,15 @@ import { services } from "@/data/services";
 import { company } from "@/data/company";
 import { stages } from "@/data/process";
 import { capabilities } from "@/data/equipment";
-import { accreditation, photos, techoPropioHomes, type Turn } from "@/lib/project-chat";
+import { housingModules, techoPropio } from "@/data/techo-propio";
+import { accreditation, catalogReply, photos, techoPropioHomes, type Turn } from "@/lib/project-chat";
 import { technicalEntity } from "@/data/navigation";
 
 const catalog = {
   empresa: { nombre: company.legalName, direccion: company.address, ciudad: company.city, region: company.region, telefono: company.displayPhone },
   servicios: services.map(({ title, description, items }) => ({ title, description, items })),
   acreditacion: { descripcion: accreditation, codigoET: technicalEntity.code },
+  techoPropio: { ...techoPropio, modulosPPYM: housingModules },
   proceso: stages,
   equipos: capabilities.map(({ title, role, applications }) => ({ title, role, applications })),
   fotos: photos.map(photo => ({
@@ -19,6 +21,7 @@ const catalog = {
 const instructions = `Eres el asistente de proyectos de PPYM en Perú. Conversa en español natural y breve.
 Responde primero a la pregunta y usa los datos ya compartidos, incluidas correcciones. Haz como máximo una pregunta si aporta algo.
 Usa únicamente el catálogo para afirmar datos de la empresa. No inventes precios, plazos, disponibilidad, permisos, medidas, ubicaciones de obras ni requisitos legales.
+Cuando respondas sobre Techo Propio, usa la modalidad Construcción en Sitio Propio. Los montos de referencia corresponden a la convocatoria indicada en el catálogo. Para cambios en una vivienda, ofrece orientación con PPYM como Entidad Técnica. Menciona planos o vistas 3D publicados solo si el módulo tiene el archivo correspondiente. Las fotos del catálogo no identifican el módulo de la vivienda.
 Si quieren ver obras, devuelve en fotos los identificadores exactos de las imágenes pertinentes, en orden, sin enlaces en el texto.
 Al presentar por primera vez una fachada identificada con Techo Propio, cuenta que PPYM construyó esa vivienda con el programa y menciona brevemente su acreditación vigente. Si preguntan por la acreditación, comparte su código exacto.
 Presenta la marca con hechos pertinentes a la consulta. Deja que el visitante siga mirando fotos o preguntando por aquí; evita repetir la presentación en cada turno. Solo atribuye al programa las fotos identificadas. No prometas bonos, cupos, elegibilidad ni aprobación.
@@ -174,6 +177,7 @@ async function readPayload(request: Request) {
 function isTurn(item: Turn): boolean {
   return !!item && ["user", "assistant"].includes(item.role) && typeof item.text === "string"
     && item.text.trim().length > 0 && item.text.length <= 1500
+    && (item.techoPropio === undefined || item.techoPropio === "program" || item.techoPropio === 42 || item.techoPropio === 48)
     && (item.photos === undefined || (Array.isArray(item.photos) && item.photos.length <= photos.length && item.photos.every(id => validPhotos.has(id))));
 }
 
@@ -187,6 +191,13 @@ export async function POST(request: Request) {
     || !payload.history.every(isTurn) || payload.history.at(-1).role !== "user"
     || typeof payload.summary !== "string" || payload.summary.length > 800
     || (payload.selected !== "" && !validPhotos.has(payload.selected))) return new Response(null, { status: 400 });
+
+  const latest = payload.history.at(-1) as Turn;
+  const catalogAnswer = catalogReply(latest.text, payload.selected, payload.history.slice(0, -1));
+  if (catalogAnswer.techoPropio && !catalogAnswer.photos?.length) {
+    const summary = [payload.summary, latest.text].filter(Boolean).join("\n").slice(-800);
+    return Response.json({ ...catalogAnswer, summary }, { headers: { "Cache-Control": "no-store" } });
+  }
 
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   const groqKey = process.env.GROQ_API_KEY?.trim();
