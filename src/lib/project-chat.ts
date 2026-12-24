@@ -22,7 +22,7 @@ export type Reply = {
 };
 export type Turn = Reply & { role: "user" | "assistant" };
 
-export const shortcuts = ["Módulos Techo Propio", "Requisitos Techo Propio", "Ver viviendas", "Consultar servicios", "Cómo empezar", "Cómo llegar"];
+export const shortcuts = ["Módulos Techo Propio", "Requisitos Techo Propio", "Consultar Techo Propio con DNI", "Ver viviendas", "Consultar servicios", "Cómo empezar", "Cómo llegar"];
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const genericServiceTerms = new Set([
   "como", "construccion", "esta", "estan", "este", "esto", "hacer", "hago", "hola",

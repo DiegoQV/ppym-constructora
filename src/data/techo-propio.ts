@@ -2,6 +2,8 @@ export const techoPropio = {
   modality: "Construcción en Sitio Propio",
   applicationUrl: "https://www.gob.pe/institucion/fondomivivienda/pages/36922-postular-al-programa-techo-propio",
   convocatoriasUrl: "https://www.gob.pe/institucion/fondomivivienda/tema/techo-propio",
+  priorSupportUrl: "https://fondomivivienda.pe/personas/techo-propio/acerca-techo-propio",
+  applicationStatusUrl: "https://www.gob.pe/33233-consultar-el-estado-de-postulacion-al-programa-techo-propio",
   requirements: [
     "Conformar un grupo familiar con una jefatura y al menos un dependiente.",
     "Ser propietario del terreno o de los aires independizados donde se construirá. Deben estar inscritos en SUNARP y libres de cargas y gravámenes.",
