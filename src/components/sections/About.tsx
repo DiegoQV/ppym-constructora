@@ -1,118 +1,178 @@
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { TechoPropioLogo } from "@/components/ui/TechoPropioLogo";
-import { company } from "@/data/company";
-import { technicalEntity } from "@/data/navigation";
-import { featuredHousePhoto } from "@/data/projects";
-import { createWhatsAppUrl } from "@/lib/whatsapp";
+"use client";
 
-export function About() {
-  const advisoryUrl = createWhatsAppUrl(
-    company.phone,
-    "Hola, quisiera recibir orientación sobre mi proyecto.",
-  );
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Bath, BedDouble, Maximize, PanelsTopLeft, Pause, Play, X } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
+import styles from "./About.module.css";
+
+type View = "tour" | "plan";
+const tour = "/recorrido/vivienda-42m2.mp4";
+const poster = "/recorrido/sala.webp";
+
+function Preview({ suspended }: { suspended: boolean }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const ring = useRef<SVGCircleElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const manualPlay = useRef<boolean | null>(null);
+
+  useEffect(() => {
+    const player = video.current;
+    if (!player || suspended) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const sync = () => {
+      if (visible && !document.hidden && (manualPlay.current ?? !reduced.matches)) {
+        player.play().catch(() => setPlaying(false));
+      } else {
+        player.pause();
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.25;
+      sync();
+    }, { threshold: 0.25 });
+    observer.observe(player);
+    document.addEventListener("visibilitychange", sync);
+    reduced.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      reduced.removeEventListener("change", sync);
+      player.pause();
+    };
+  }, [suspended]);
+
+  function toggle() {
+    const player = video.current;
+    if (!player) return;
+    manualPlay.current = player.paused;
+    if (player.paused) player.play().catch(() => setPlaying(false));
+    else player.pause();
+  }
 
   return (
-    <section
-      id="nosotros"
-      aria-labelledby="about-title"
-      className="scroll-mt-20 overflow-x-clip border-t border-charcoal/15 bg-[#ebeae5] py-14 text-charcoal sm:py-20 lg:scroll-mt-24 lg:py-[clamp(4.5rem,6.5vw,6.75rem)]"
+    <div className={styles.movie}>
+      <video
+        ref={video}
+        aria-hidden="true"
+        src="/recorrido/avance.mp4"
+        poster={poster}
+        muted loop playsInline preload="none"
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setFailed(true)}
+        onTimeUpdate={({ currentTarget }) => {
+          if (ring.current && currentTarget.duration) {
+            ring.current.style.strokeDashoffset = String(1 - currentTarget.currentTime / currentTarget.duration);
+          }
+        }}
+      />
+      {!failed && (
+        <button
+          type="button"
+          className={styles.pause}
+          onClick={toggle}
+          aria-label={playing ? "Pausar adelanto" : "Reproducir adelanto"}
+        >
+          <svg aria-hidden="true" viewBox="0 0 44 44" className={styles.progress}>
+            <circle ref={ring} cx="22" cy="22" r="21" pathLength="1" strokeDasharray="1" strokeDashoffset="1" />
+          </svg>
+          {playing ? <Pause aria-hidden size={15} fill="currentColor" /> : <Play aria-hidden size={15} fill="currentColor" />}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Viewer({ view, onClose }: { view: View; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const element = dialog.current!;
+    element.showModal();
+    return () => element.close();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby="tour-viewer-title"
+      className={styles.viewer}
+      onClose={(event) => { if (!event.currentTarget.open) onClose(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
     >
-      <Container>
-        <p className="section-label flex items-center gap-3 border-b border-charcoal/18 pb-4 text-charcoal sm:pb-5">
-          <span aria-hidden className="h-0.5 w-7 bg-technical-yellow" />
-          Nosotros
-        </p>
-      </Container>
+      <header>
+        <h3 id="tour-viewer-title">
+          {view === "plan" ? "Distribución" : "Recorrido 3D"} · Vivienda de 42 m²
+        </h3>
+        <button type="button" className="gallery-control" aria-label="Cerrar" onClick={() => dialog.current?.close()}>
+          <X aria-hidden size={21} />
+        </button>
+      </header>
+      {view === "plan" ? (
+        <figure>
+          <Image
+            src="/recorrido/planta.webp" width={862} height={950} unoptimized loading="eager"
+            alt="Planta de la vivienda. A la izquierda, sala, comedor y cocina integrados, con baño y lavandería al fondo. A la derecha, dormitorio principal y dormitorio con dos camas."
+          />
+          <figcaption>2 dormitorios · 1 baño · Sala, comedor, cocina y lavandería</figcaption>
+        </figure>
+      ) : failed ? (
+        <p role="alert">No se pudo reproducir el video. <a className="underline" href={tour}>Abrir el archivo MP4</a></p>
+      ) : (
+        <video
+          aria-label="Recorrido por la vivienda de 42 m²"
+          src={tour} controls autoPlay playsInline poster={poster}
+          onError={() => setFailed(true)}
+        />
+      )}
+    </dialog>
+  );
+}
 
-      <div className="about-bleed mx-auto w-full px-6 sm:px-6 lg:mx-0 lg:max-w-none lg:pr-0">
-        <Reveal className="about-reveal mt-8 grid gap-y-8 sm:mt-10 sm:gap-y-10 lg:mt-12 lg:grid-cols-[minmax(0,24.5rem)_minmax(0,1fr)] lg:items-center lg:gap-x-[clamp(3rem,5.5vw,6rem)] xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
-          <div className="about-intro">
-            <h2
-              id="about-title"
-              className="font-heading text-[clamp(2.5rem,11vw,3.25rem)] font-bold leading-[0.98] tracking-[-0.048em] text-charcoal sm:text-[clamp(3.15rem,6vw,4.25rem)] lg:text-[clamp(3.5rem,4.5vw,4.5rem)] lg:leading-[0.95]"
-            >
-              Rigor técnico
-              <br />
-              en cada etapa.
-            </h2>
+export function About() {
+  const [view, setView] = useState<View | null>(null);
 
-            <p className="mt-5 max-w-[28ch] text-balance font-heading text-xl font-semibold leading-[1.32] tracking-[-0.018em] text-charcoal sm:mt-6 sm:text-[1.375rem]">
-              Constructora y consultora en {company.city}, {company.region}.
-            </p>
-
-            <p className="mt-4 max-w-[38ch] text-base leading-[1.68] text-charcoal/78 sm:text-[1.0625rem]">
-              Coordinamos la revisión del predio, los trámites, los planos y la construcción en un solo equipo, según la etapa de cada proyecto.
-            </p>
-
-            <div className="mt-7 sm:mt-9">
-              <a
-                href={advisoryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex min-h-11 items-center gap-3 border-b-2 border-technical-yellow pb-2 text-[0.9375rem] font-semibold tracking-[-0.01em] text-charcoal transition-colors hover:border-charcoal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal"
-              >
-                Conversar sobre mi proyecto
-                <ArrowUpRight
-                  aria-hidden
-                  className="size-4 shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-                />
-              </a>
-            </div>
-          </div>
-
-          <figure className="about-figure min-w-0">
-            <div className="about-photo-frame relative aspect-[4/3] overflow-hidden bg-charcoal/10 sm:aspect-[16/10] lg:aspect-auto lg:h-[clamp(25.5rem,35vw,32.5rem)]">
-              <Image
-                src={featuredHousePhoto.src}
-                alt={featuredHousePhoto.alt}
-                fill
-                sizes="(min-width: 1280px) 62vw, (min-width: 1024px) 60vw, calc(100vw - 3rem)"
-                className="object-cover object-[50%_42%] scale-[1.15] origin-[76%_44%]"
-              />
-            </div>
-
-            <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 lg:pr-8">
-              <span className="technical-label text-charcoal">
-                Vivienda terminada
-              </span>
-              <span className="text-sm font-medium leading-snug text-charcoal/75">
-                {featuredHousePhoto.caption}
-              </span>
-            </figcaption>
-          </figure>
-        </Reveal>
-      </div>
-
-      <Container>
-        <Reveal className="about-reveal about-facts mt-9 border-y border-charcoal/18 sm:mt-11 lg:mt-12 lg:grid lg:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)]">
-          <p className="flex items-center gap-3.5 border-l-2 border-technical-yellow py-4 pl-4 sm:pl-5 lg:py-5 xl:pl-6">
-            <span className="technical-label text-charcoal/80">Desde</span>
-            <strong className="font-heading text-[2.25rem] font-semibold leading-none tracking-[-0.045em] text-charcoal sm:text-[2.5rem]">
-              {company.activitiesStarted}
-            </strong>
+  return (
+    <section id="nosotros" aria-labelledby="about-title" className={styles.section}>
+      <Reveal className={styles.stage}>
+        <div className={styles.intro}>
+          <p className={styles.label}>Experiencia PPYM</p>
+          <h2 id="about-title">
+            Imagina tu hogar.
+            <em>Recorre cada espacio.</em>
+          </h2>
+          <p className={styles.description}>
+            En PPYM diseñamos y construimos en Amazonas. Explora cómo integramos la sala, el comedor y la cocina en una vivienda de 42 m².
           </p>
+        </div>
 
-          <div className="flex items-center gap-4 border-t border-charcoal/18 py-4 lg:border-l lg:border-t-0 lg:py-5 lg:pl-8 xl:pl-10">
-            <div className="shrink-0 border border-charcoal/10 bg-white p-0.5">
-              <TechoPropioLogo className="size-11 sm:size-12" />
-            </div>
-            <div className="min-w-0">
-              <p className="font-heading text-[0.9375rem] font-semibold leading-tight text-charcoal sm:text-base">
-                {technicalEntity.label}
-              </p>
-              <p className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs font-medium text-charcoal/78">
-                <span>{technicalEntity.issuer}</span>
-                <span className="font-mono text-[11px] font-semibold text-charcoal/90">
-                  ET {technicalEntity.code}
-                </span>
-              </p>
-            </div>
-          </div>
-        </Reveal>
-      </Container>
+        <Preview suspended={view !== null} />
+
+        <button type="button" aria-haspopup="dialog" className={styles.play} onClick={() => setView("tour")}>
+          <span className={styles.playIcon}><Play size={19} fill="currentColor" aria-hidden /></span>
+          Ver recorrido 3D
+          <span className={styles.duration}>00:48</span>
+        </button>
+
+        <div className={styles.details}>
+          <ul aria-label="Características de la vivienda">
+            <li><Maximize aria-hidden />42 m²</li>
+            <li><BedDouble aria-hidden />2 dormitorios</li>
+            <li><Bath aria-hidden />1 baño</li>
+          </ul>
+          <button type="button" aria-haspopup="dialog" onClick={() => setView("plan")}>
+            <PanelsTopLeft aria-hidden size={19} />
+            Ver distribución
+            <ArrowUpRight aria-hidden size={16} />
+          </button>
+        </div>
+      </Reveal>
+      {view && <Viewer view={view} onClose={() => setView(null)} />}
     </section>
   );
 }

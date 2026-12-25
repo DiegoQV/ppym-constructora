@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { company } from "@/data/company";
+import { technicalEntity } from "@/data/navigation";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 
 interface Differentiator {
@@ -58,12 +59,27 @@ export function Differentiators() {
       <div aria-hidden className="technical-grid absolute inset-0 opacity-20" />
 
       <Container className="relative">
+        <p className="technical-label mb-5 text-technical-yellow">
+          Nosotros · Chachapoyas, Amazonas · Desde {company.activitiesStarted}
+        </p>
         <h2
           id="differentiators-title"
           className="max-w-2xl font-heading text-[clamp(2rem,4.6vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.055em] text-balance"
         >
           Qué puedes esperar de PPYM
         </h2>
+        <p className="mt-5 max-w-2xl leading-relaxed text-white/85">
+          Somos una constructora y consultora de Chachapoyas. Nuestro equipo coordina la revisión del predio, los trámites, los planos y la construcción.
+        </p>
+        <a
+          href={technicalEntity.lookupUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-technical-yellow underline-offset-4 hover:underline"
+        >
+          {technicalEntity.label} · {technicalEntity.issuer} · ET {technicalEntity.code}
+          <ArrowUpRight aria-hidden className="size-4 shrink-0" />
+        </a>
 
         <ul className="mt-7 grid gap-x-8 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
           {differentiators.map(({ title, description, Icon }) => (

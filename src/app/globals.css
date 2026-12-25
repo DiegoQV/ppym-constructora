@@ -49,51 +49,6 @@ html { scroll-behavior: smooth; }
 
 .reveal-pending { opacity: 0; transform: translateY(1rem); }
 
-.about-reveal.reveal-pending { opacity: 1; transform: none; }
-
-@media (min-width: 64rem) {
-  .about-bleed {
-    padding-left: max(2rem, calc((100% - 80rem) / 2 + 2rem));
-  }
-}
-
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  .about-intro,
-  .about-figure figcaption,
-  .about-facts {
-    transition: opacity .5s ease, translate .7s cubic-bezier(.16, 1, .3, 1);
-  }
-
-  .about-photo-frame {
-    clip-path: inset(0);
-    transition: clip-path .85s cubic-bezier(.22, 1, .36, 1);
-  }
-
-  .about-photo-frame img { transition: scale 1s cubic-bezier(.22, 1, .36, 1); }
-  .about-figure figcaption { transition-delay: .16s; }
-  .about-facts { transition-delay: .1s; }
-
-  .about-reveal.reveal-pending .about-intro,
-  .about-reveal.reveal-pending .about-figure figcaption,
-  .about-facts.reveal-pending:not(:focus-within) {
-    opacity: 0;
-    translate: 0 .75rem;
-    transition: none;
-  }
-
-  .about-reveal.reveal-pending .about-photo-frame {
-    clip-path: inset(0 100% 0 0);
-    transition: none;
-  }
-
-  .about-reveal.reveal-pending .about-photo-frame img {
-    scale: 1.22;
-    transition: none;
-  }
-
-  .about-facts:focus-within { transition: none; }
-}
-
 .hero-grid {
   background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
   background-size: 48px 48px;
@@ -149,31 +104,6 @@ html { scroll-behavior: smooth; }
 @keyframes assistant-option-place {
   from { opacity: 0; transform: translateX(9px); }
   to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes service-panel-enter {
-  from { opacity: 0; transform: translateY(12px) scale(.985); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes service-panel-exit {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to { opacity: 0; transform: translateY(-8px) scale(.985); }
-}
-
-@keyframes service-image-enter {
-  from { opacity: 0; transform: scale(1.045); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes service-content-enter {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes service-number-enter {
-  from { opacity: 0; transform: translateY(28%); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes process-console-enter {
@@ -327,50 +257,6 @@ html { scroll-behavior: smooth; }
 
 .technical-labels { animation: technical-reveal .5s ease-out 1.55s both; }
 .technical-markers { animation: technical-reveal .45s ease-out 1.7s both; }
-.service-panel-enter { animation: service-panel-enter .44s cubic-bezier(.22, .61, .36, 1) both; }
-.service-panel-exit { animation: service-panel-exit .18s cubic-bezier(.4, 0, 1, 1) both; }
-.service-image-enter { animation: service-image-enter .7s cubic-bezier(.22, .61, .36, 1) both; }
-.service-number-enter { animation: service-number-enter .52s cubic-bezier(.22, .61, .36, 1) .06s both; }
-.service-copy-enter { animation: service-content-enter .44s cubic-bezier(.22, .61, .36, 1) .09s both; }
-.service-scope-enter { animation: service-content-enter .44s cubic-bezier(.22, .61, .36, 1) .14s both; }
-.service-scope-item { animation: service-content-enter .36s cubic-bezier(.22, .61, .36, 1) both; }
-.service-scope-item:nth-child(1) { animation-delay: .18s; }
-.service-scope-item:nth-child(2) { animation-delay: .22s; }
-.service-scope-item:nth-child(3) { animation-delay: .26s; }
-.service-scope-item:nth-child(4) { animation-delay: .3s; }
-.service-scope-item:nth-child(5) { animation-delay: .34s; }
-.service-scope-item:nth-child(6) { animation-delay: .38s; }
-.service-scope-item:nth-child(7) { animation-delay: .42s; }
-
-.service-cta { position: relative; }
-.service-cta::after {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: #e7b928;
-  content: "";
-  transform: scaleX(.28);
-  transform-origin: left;
-  transition: transform .45s cubic-bezier(.22, .61, .36, 1);
-}
-.service-cta:hover::after,
-.service-cta:focus-visible::after { transform: scaleX(1); }
-
-.services-heading-line {
-  will-change: opacity, transform;
-  transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1);
-}
-
-.services-heading-mask {
-  padding: .04em 0 .18em;
-  margin: -.04em 0 -.18em;
-}
-
-.services-heading-line-2 { transition-delay: .16s; }
-.services-heading.reveal-pending .services-heading-line { opacity: 0; transform: translateY(112%); }
-
 .process-journey-line {
   position: absolute;
   top: 1.35rem;
@@ -627,37 +513,6 @@ html { scroll-behavior: smooth; }
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1439px) {
-  .services-section { padding-block: 5rem; }
-  .services-layout { gap: 3.75rem; }
-  .services-sidebar { top: 6rem; }
-  .services-title { font-size: clamp(3.35rem, 4.8vw, 4.05rem); }
-  .services-intro {
-    margin-top: 1.5rem;
-    font-size: 1rem;
-    line-height: 1.65;
-  }
-  .services-explore { margin-top: 2rem; padding-top: 1rem; }
-  .service-trigger {
-    min-height: 4.25rem;
-    padding-block: 1rem;
-    padding-right: 4.75rem;
-  }
-  .service-trigger-title { font-size: 1.45rem; }
-  .service-trigger-active { top: 5rem; }
-  .service-panel { margin-bottom: 1rem; }
-  .service-panel-image { height: 11.5rem; }
-  .service-panel-content {
-    gap: 1.5rem;
-    padding: 1.4rem 1.75rem;
-  }
-  .service-description { font-size: .9rem; line-height: 1.55; }
-  .service-copy-enter .service-cta { margin-top: 1rem; }
-  .service-scope-enter { padding-left: 1.5rem; }
-  .service-scope-enter > p { margin-bottom: .65rem; }
-  .service-scope-list { row-gap: .5rem; }
-}
-
 @media (min-width: 1024px) and (max-height: 840px) {
   .projects-section,
   .equipment-section {
@@ -854,19 +709,6 @@ html { scroll-behavior: smooth; }
     padding-right: max(2rem, calc(5.25rem - max(0px, (100% - 80rem) / 2)));
   }
 
-  .services-section { padding-block: 4.5rem; }
-
-  .services-layout {
-    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-    gap: 3.5rem;
-  }
-  .services-sidebar { top: 6rem; }
-  .services-title { font-size: clamp(3.25rem, 4.4vw, 4.25rem); }
-  .service-trigger-active { top: 5rem; }
-  .service-panel-image { height: clamp(10rem, 28svh, 13rem); }
-  .service-panel-content { gap: 1.5rem; padding: 1.5rem 1.75rem; }
-  .service-description { font-size: .95rem; line-height: 1.6; }
-
   .projects-section,
   .equipment-section { height: auto; min-height: 0; padding-block: 2rem 3.5rem; }
   .projects-section > div:has(.project-blades),
@@ -890,10 +732,6 @@ html { scroll-behavior: smooth; }
   main > section > .max-w-7xl,
   body > footer > .max-w-7xl {
     padding-inline: 5.25rem;
-  }
-
-  .about-bleed {
-    padding-left: max(5.25rem, calc((100% - 80rem) / 2 + 5.25rem));
   }
 
   .projects-heading-block { grid-template-columns: repeat(2, minmax(0, 1fr)); }

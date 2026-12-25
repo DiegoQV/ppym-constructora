@@ -1,0 +1,250 @@
+.section {
+  --gold: #ebc04e;
+  --ink: #101619;
+  --gutter: max(2rem, (100% - 76rem) / 2);
+  --right-space: max(6.75rem, var(--gutter));
+  scroll-margin-top: 5rem;
+  color: #f6f5f0;
+  background: linear-gradient(#101c29, var(--ink) 32%);
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  min-height: clamp(36rem, 100svh - 5rem, 55rem);
+  padding: clamp(4rem, 7vw, 8rem) var(--right-space) 0 var(--gutter);
+}
+
+.intro { align-self: end; }
+.label {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  margin-bottom: 1.6rem;
+  color: var(--gold);
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+}
+.label::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
+.intro h2 {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: clamp(2.7rem, 4.15vw, 4.2rem);
+  font-weight: 300;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+}
+.intro em {
+  display: block;
+  color: var(--gold);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+.description {
+  max-width: 38ch;
+  margin-top: 1.45rem;
+  color: #d2d7d8;
+  font-size: clamp(.95rem, 1.21vw, 1.075rem);
+  line-height: 1.7;
+}
+
+.movie {
+  position: absolute;
+  inset: 0 0 0 max(29%, 50% - 21rem);
+  z-index: -1;
+  background: url(/recorrido/sala.webp) center / cover;
+  mask-image: linear-gradient(90deg, transparent, black 22%);
+}
+.movie video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% center;
+}
+.movie::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--ink) 1%, rgb(16 22 25 / .82) 13%, transparent 41%),
+    linear-gradient(90deg, var(--ink), rgb(16 22 25 / .76) 15%, transparent 46%);
+  pointer-events: none;
+}
+.section button { cursor: pointer; }
+.section button:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+.pause, .playIcon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.pause {
+  position: absolute;
+  right: max(6.75rem, 50vw - 38rem);
+  bottom: 7.75rem;
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #ffffff75;
+  background: #10161999;
+  backdrop-filter: blur(8px);
+}
+.progress {
+  position: absolute;
+  width: 2.875rem;
+  transform: rotate(-90deg);
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  fill: none;
+}
+.progress circle { transition: stroke-dashoffset .25s linear; }
+.play {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-self: start;
+  margin-block: 2rem clamp(4rem, 12svh, 9rem);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.playIcon {
+  width: 3.4rem;
+  height: 3.4rem;
+  padding-left: .15rem;
+  color: var(--ink);
+  background: var(--gold);
+  outline: 1px solid #ebc04e70;
+  outline-offset: 5px;
+  transition: outline-offset .25s, background .25s;
+}
+.duration {
+  padding-left: 1rem;
+  border-left: 1px solid #ffffff50;
+  font: .8rem/1.15 monospace;
+  color: #d2d7d8;
+}
+.details, .details ul, .details li, .details button {
+  display: flex;
+  align-items: center;
+}
+.details {
+  justify-content: space-between;
+  padding-block: 1.5rem;
+  border-top: 1px solid #ffffff40;
+  font-size: .95rem;
+  font-weight: 500;
+}
+.details li { gap: .85rem; }
+.details li + li {
+  margin-left: clamp(1rem, 3vw, 3.5rem);
+  padding-left: clamp(1rem, 3vw, 3.5rem);
+  border-left: 1px solid #ffffff40;
+}
+.details li svg { color: var(--gold); width: 1.4rem; stroke-width: 1.45; }
+.details button {
+  min-height: 2.75rem;
+  gap: .75rem;
+  color: var(--gold);
+  font-size: .9rem;
+  font-weight: 650;
+}
+@media (hover: hover) {
+  .play:hover .playIcon { outline-offset: 9px; background: #ffda72; }
+  .details button:hover, .pause:hover { color: white; text-decoration: underline; text-underline-offset: .4rem; }
+}
+@media (max-width: 63.999rem) {
+  .section {
+    --gutter: clamp(1.25rem, 6vw, 3rem);
+    --right-space: var(--gutter);
+    scroll-margin-top: 4.5rem;
+  }
+  .stage {
+    min-height: 0;
+    grid-template-rows: auto auto auto;
+    padding-top: clamp(2.25rem, 5svh, 4rem);
+  }
+  .intro { grid-area: 1 / 1; }
+  .label { font-size: .625rem; margin-bottom: 1rem; }
+  .intro h2 { font-size: clamp(1.8rem, 8.8vw, 3.35rem); }
+  .description { font-size: .91rem; line-height: 1.55; max-width: 52ch; margin-top: 1rem; }
+  .movie {
+    grid-area: 2 / 1;
+    position: relative;
+    inset: auto;
+    margin: .5rem calc(-1 * var(--gutter)) 0;
+    height: clamp(17rem, min(46svh, 100vw), 29rem);
+    mask-image: linear-gradient(transparent, black 18%, black 74%, transparent);
+  }
+  .movie::after { background: linear-gradient(transparent 54%, var(--ink) 100%); }
+  .play {
+    grid-area: 2 / 1;
+    align-self: end;
+    margin: 0 0 1.8rem .3rem;
+    font-size: .91rem;
+    gap: .85rem;
+  }
+  .playIcon { width: 2.75rem; height: 2.75rem; }
+  .duration { padding-left: .8rem; font-size: .75rem; }
+  .pause { right: var(--gutter); bottom: auto; top: 18%; }
+  .details { padding: 1.3rem 0 1.5rem; margin-right: 4rem; }
+  .details li { gap: .45rem; font-size: .85rem; }
+}
+@media (max-width: 47.999rem) {
+  .section { scroll-margin-top: 4rem; }
+  .details { display: grid; justify-content: stretch; gap: 1rem; margin-right: 0; }
+  .details ul { justify-content: space-between; max-width: 25rem; }
+  .details li { font-size: clamp(.72rem, 3.25vw, .875rem); }
+  .details li + li { margin-left: 0; padding-left: min(4vw, 1.5rem); }
+  .details li svg { width: 1.1rem; }
+  .details button { justify-self: start; }
+}
+
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  background: #080b0d;
+  color: white;
+}
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  place-items: center;
+}
+.viewer header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .625rem clamp(1rem, 3vw, 3rem);
+  gap: 1rem;
+  border-bottom: 1px solid #ffffff26;
+  font-size: clamp(.875rem, 2vw, 1.125rem);
+}
+.viewer video { width: 100%; height: 100%; object-fit: contain; }
+.viewer figure {
+  max-height: 100%;
+  width: min(100%, 54rem);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  padding: 1.25rem;
+  gap: 1rem;
+}
+.viewer img { height: 100%; width: 100%; object-fit: contain; }
+.viewer figcaption { text-align: center; font-size: .875rem; text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) {
+  .section .stage, .progress circle, .playIcon { transition: none; }
+}

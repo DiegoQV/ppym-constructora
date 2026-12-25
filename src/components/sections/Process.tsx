@@ -1,64 +1,125 @@
-import Image from "next/image";
-import { Container } from "@/components/ui/Container";
+"use client";
+
+import { useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { useInView } from "framer-motion";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { stages } from "@/data/process";
+import { ProcessDrawing } from "./ProcessDrawing";
+import styles from "./Process.module.css";
+
+const scenes = [
+  { label: "Consulta", lead: "Todo comienza", accent: "escuchándote.", drawing: "Boceto inicial" },
+  { label: "Revisión", lead: "Conocemos", accent: "tu terreno.", drawing: "Lectura del terreno" },
+  { label: "Alcance", lead: "Definimos", accent: "cada detalle.", drawing: "Planta de distribución" },
+  { label: "Ejecución", lead: "Tu obra", accent: "en marcha.", drawing: "Estructura en obra" },
+  { label: "Entrega", lead: "Llega el día", accent: "de la entrega.", drawing: "Vivienda terminada" },
+];
 
 export function Process() {
+  const [index, setIndex] = useState(0);
+  const panel = useRef<HTMLDivElement>(null);
+  const inView = useInView(panel, { once: true, amount: 0.16 });
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const scene = scenes[index];
+  const stage = stages[index];
+  const last = scenes.length - 1;
+
+  function navigate(event: KeyboardEvent<HTMLDivElement>) {
+    let target: number;
+    switch (event.key) {
+      case "ArrowLeft": target = index === 0 ? last : index - 1; break;
+      case "ArrowRight": target = index === last ? 0 : index + 1; break;
+      case "Home": target = 0; break;
+      case "End": target = last; break;
+      default: return;
+    }
+    event.preventDefault();
+    setIndex(target);
+    event.currentTarget.querySelectorAll("button")[target].focus({ preventScroll: true });
+  }
+
+  function finishSwipe(event: TouchEvent) {
+    const origin = start.current;
+    start.current = null;
+    const touch = event.changedTouches[0];
+    if (!origin || !touch) return;
+    const dx = touch.clientX - origin.x;
+    if (Math.abs(dx) > Math.max(40, Math.abs(touch.clientY - origin.y) * 1.4)) {
+      setIndex(Math.min(last, Math.max(0, index + (dx < 0 ? 1 : -1))));
+    }
+  }
+
   return (
-    <section
-      id="proceso"
-      aria-labelledby="process-title"
-      className="scroll-mt-20 bg-[#e9e8e2] py-14 text-charcoal sm:py-20 lg:scroll-mt-24"
-    >
-      <Container className="max-lg:max-w-4xl">
-        <header className="border-b border-charcoal/15 pb-7 sm:pb-8">
-          <p className="section-label flex items-center gap-3 text-charcoal">
-            <span aria-hidden className="h-px w-8 bg-technical-yellow" />
-            Método PPYM
+    <section id="proceso" aria-labelledby="process-title" className={styles.section}>
+      <div className={styles.content}>
+        <header className={styles.header}>
+          <div>
+            <p className={styles.label}>Método PPYM</p>
+            <h2 id="process-title">Cada etapa cuenta. <em>Cada detalle importa.</em></h2>
+          </div>
+          <p className={styles.intro}>
+            Desde la primera conversación hasta la entrega, te explicamos qué vamos a hacer, qué necesitamos de ti y qué recibirás.
           </p>
-          <h2
-            id="process-title"
-            className="mt-4 max-w-4xl text-balance font-heading text-[clamp(2.375rem,8vw,3.5rem)] font-bold leading-[1.08] tracking-[-.045em]"
-          >
-            Decidir antes de construir.
-          </h2>
         </header>
 
-        <div className="mt-8 grid gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
-          <figure className="relative aspect-[4/3] min-w-0 overflow-hidden bg-charcoal/10 sm:aspect-[16/10] lg:order-2 lg:aspect-auto">
-            <Image
-              src="/images/process/revision-predio-amazonas-v1.webp"
-              alt="Dos profesionales consultan un plano sobre el terreno de un predio delimitado en una ladera de Amazonas"
-              fill
-              sizes="(min-width: 1280px) 576px, (min-width: 1024px) calc((100vw - 7rem) / 2), (min-width: 896px) 848px, calc(100vw - 3rem)"
-              className="object-cover object-[center_59%]"
-            />
-          </figure>
-
-          <ol role="list" aria-label="Etapas del proceso" className="lg:order-1">
-            {stages.map(({ number, title, output }) => (
-              <li
-                key={number}
-                className="relative grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 pb-5 before:absolute before:start-[1.0625rem] before:top-9 before:bottom-0 before:w-px before:bg-technical-yellow/60 last:pb-0 last:before:hidden sm:gap-x-5"
-              >
-                <span
-                  aria-hidden
-                  className="relative grid size-9 place-items-center rounded-full border border-technical-yellow bg-[#e9e8e2] font-mono text-sm font-semibold"
-                >
-                  {number}
-                </span>
-                <div className="pt-1">
-                  <h3 className="font-heading text-lg leading-7 font-bold tracking-[-0.025em] sm:text-xl">
-                    {title}
-                  </h3>
-                  <p className="mt-1 max-w-[44ch] text-base leading-6 text-charcoal/80">
-                    {output}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <div className={styles.timeline} role="tablist" aria-label="Etapas del método PPYM" onKeyDown={navigate}>
+          <div className={styles.track} aria-hidden>
+            <span style={{ transform: "scaleX(" + index / last + ")" }} />
+          </div>
+          {scenes.map(({ label }, i) => (
+            <button
+              key={label}
+              role="tab"
+              id={"method-tab-" + i}
+              aria-controls="method-panel"
+              aria-selected={index === i}
+              tabIndex={index === i ? 0 : -1}
+              data-complete={i < index}
+              type="button"
+              onClick={() => setIndex(i)}
+            >
+              <span>{stages[i].number}</span>
+              {label}
+            </button>
+          ))}
         </div>
-      </Container>
+
+        <div
+          ref={panel}
+          id="method-panel"
+          role="tabpanel"
+          aria-labelledby={"method-tab-" + index}
+          className={styles.panel}
+          onTouchStart={({ touches }) => {
+            start.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+          }}
+          onTouchEnd={finishSwipe}
+          onTouchCancel={() => { start.current = null; }}
+        >
+          <figure className={styles.figure}>
+            <ProcessDrawing key={index} step={index} animate={inView} />
+            <figcaption>
+              <span>Vivienda de 42 m²</span>
+              {scene.drawing}
+            </figcaption>
+          </figure>
+          <div className={styles.copy} aria-live="polite" aria-atomic="true">
+            <div key={index} className={styles.text}>
+              <p className={styles.kicker}><span>{stage.number} / {stages[last].number}</span>{stage.title}</p>
+              <h3>{scene.lead} <em>{scene.accent}</em></h3>
+              <p>{stage.output}</p>
+            </div>
+          </div>
+          <div className={styles.controls}>
+            <button type="button" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+              <ArrowLeft aria-hidden size={18} /> Anterior
+            </button>
+            <button type="button" onClick={() => setIndex(index === last ? 0 : index + 1)}>
+              {index === last ? <>Reiniciar <RotateCcw aria-hidden size={16} /></> : <>Siguiente <ArrowRight aria-hidden size={18} /></>}
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
