@@ -17,12 +17,12 @@ export function Footer() {
               </span>
               <span className="sr-only">{company.legalName}</span>
             </a>
-            <p className="mt-5 max-w-md font-heading text-xl font-medium leading-8 tracking-[-.035em] text-white/85 sm:text-2xl">Arquitectura, ingeniería y construcción articuladas desde el territorio.</p>
+            <p className="mt-5 max-w-md font-serif text-xl font-light leading-8 tracking-[-.04em] text-white/85 sm:text-2xl">Arquitectura, ingeniería y construcción articuladas <em className="section-title-accent">desde el territorio.</em></p>
             <p className="technical-label mt-5 text-technical-yellow">Desde {company.activitiesStarted} · {company.city}, {company.region}</p>
           </div>
 
           <nav aria-label="Navegación del pie de página">
-            <p className="text-xs font-semibold uppercase leading-5 tracking-[.1em] text-white/90">Navegación</p>
+            <p className="section-label text-white/90">Navegación</p>
             <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-1 lg:grid-cols-1">
               {navigation.map((item) => (
                 <a key={item.href} href={item.href} className="footer-link group flex min-h-9 items-center text-sm text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-technical-yellow">
@@ -33,7 +33,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="text-xs font-semibold uppercase leading-5 tracking-[.1em] text-white/90">Información de la empresa</p>
+            <p className="section-label text-white/90">Información de la empresa</p>
             <dl className="mt-5 space-y-5 text-sm">
               <div><dt className="technical-label text-white">Razón social</dt><dd className="mt-1.5 max-w-[25ch] leading-5 text-white/85">{company.legalName}</dd></div>
               <div><dt className="technical-label text-white">RUC</dt><dd className="mt-1.5 text-white/85">{company.ruc}</dd></div>

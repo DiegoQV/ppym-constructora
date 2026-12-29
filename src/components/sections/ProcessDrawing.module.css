@@ -9,12 +9,10 @@
 .contours { opacity: .76; }
 @media (prefers-reduced-motion: no-preference) {
   .animated .guides, .animated .base { animation: ink .65s ease-out both; }
-  .animated .environment { animation: ink 1.1s ease-out .15s both; }
   .animated .sketch { animation: draw 1.15s cubic-bezier(.33,.1,.18,1) both; }
   .animated .contours path { animation: trace 1.45s ease-out both; }
   .animated .contours path:nth-child(even) { animation-delay: .14s; }
-  .animated .base path:not([stroke-dasharray]), .animated .guides path:not([stroke-dasharray]),
-  .animated .sketch :is(rect, path) {
+  .animated .base path:not([stroke-dasharray]), .animated .guides path:not([stroke-dasharray]) {
     animation: trace 1.25s ease-out both;
   }
   .animated .point, .animated .furnish {
@@ -23,9 +21,8 @@
     animation: mark .55s cubic-bezier(.16,1,.3,1) .34s both;
   }
   .animated .notes { animation: ink .55s ease-out .68s both; }
-  .animated .raise { animation: rise .8s cubic-bezier(.2,.8,.22,1) .2s both; }
-  .animated .assemble { animation: lower .86s cubic-bezier(.16,1,.3,1) .72s both; }
-  .animated .finish { animation: ink 1.08s ease-in-out .5s both; }
+  .animated .raise { animation: rise 1.1s cubic-bezier(.2,.8,.22,1) both; }
+  .animated .finish { animation: ink .55s ease-out both, colorize 1.08s ease-in-out .35s both; }
 }
 @keyframes ink {
   from { opacity: 0; }
@@ -44,10 +41,10 @@
   to { opacity: 1; transform: scale(1); }
 }
 @keyframes rise {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
 }
-@keyframes lower {
-  from { opacity: 0; transform: translateY(-65px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes colorize {
+  from { filter: grayscale(1) brightness(1.25); }
+  to { filter: none; }
 }

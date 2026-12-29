@@ -67,16 +67,16 @@ export function Equipment() {
 
         <Reveal className="equipment-heading-block mb-5 mt-6 grid items-end gap-5 sm:mb-6 sm:mt-7 lg:mb-7 lg:grid-cols-[1fr_.72fr] lg:gap-6">
           <div>
-            <h2 ref={headingRef} id="equipment-title" className="equipment-heading max-w-[14ch] font-heading text-[clamp(3.25rem,5.2vw,5.7rem)] font-bold leading-[.88] tracking-[-.075em]">
-              {["La", "capacidad", "se", "organiza"].map((word) => (
-                <span key={word} className="equipment-heading-word">
+            <h2 ref={headingRef} id="equipment-title" className="equipment-heading section-title max-w-[14ch] text-balance">
+              {["La", "capacidad", "se", "organiza"].map((word, index) => (
+                <span key={word} className={cn("equipment-heading-word", index >= 2 && "section-title-accent")}>
                   {word}{word === "organiza" && <span className="equipment-heading-period">.</span>}
                 </span>
               ))}
             </h2>
           </div>
           <div className="border-l-2 border-technical-yellow pl-6 lg:mb-2 lg:pl-8">
-            <p className="max-w-lg text-base font-medium leading-7 text-charcoal/85 sm:text-lg">No se trata de acumular máquinas. Se trata de articular el recurso correcto con el momento correcto.</p>
+            <p className="section-description max-w-lg text-charcoal/85">No se trata de acumular máquinas. Se trata de articular el recurso correcto con el momento correcto.</p>
             <p className="technical-label mt-3 text-charcoal">Disponibilidad según alcance</p>
           </div>
         </Reveal>
@@ -121,7 +121,7 @@ export function Equipment() {
               <span className="grid size-12 place-items-center border border-white/15 text-technical-yellow"><ActiveIcon aria-hidden className="size-5" strokeWidth={1.35} /></span>
             </div>
             <div className="equipment-panel-body my-auto py-5 lg:py-3">
-              <h3 className="font-heading text-[clamp(2.35rem,2.8vw,3.2rem)] font-semibold leading-[.92] tracking-[-.06em]">{active.title}</h3>
+              <h3 className="font-serif text-[clamp(2.35rem,2.8vw,3.2rem)] font-light leading-[1.05] tracking-[-.04em]">{active.title}</h3>
               <p className="equipment-panel-role mt-3 text-sm font-medium leading-6 text-white/85">{active.role}</p>
               <div className="equipment-applications mt-4 border-t border-white/15">
                 {active.applications.map((application, index) => <p key={application} className="equipment-application flex items-center gap-4 border-b border-white/15 py-2 text-[.82rem] text-white/85"><span className="technical-label text-technical-yellow">0{index + 1}</span>{application}</p>)}

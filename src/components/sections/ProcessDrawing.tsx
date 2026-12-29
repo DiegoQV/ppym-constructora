@@ -5,228 +5,47 @@ const brass = "#ae7b23";
 const paper = "#faf9f2";
 const range = (length: number) => Array.from({ length }, (_, i) => i);
 
-// One common axonometric frame for the sketch, the frame and the finished house.
-// Drawing units describe proportions only. They are not surveyed measurements.
-const floor = "matrix(1 .22 .5 -.26 90 278)";
-const front = "matrix(1 .22 0 1 90 133)";
-const side = "matrix(.5 -.26 0 1 432 208)";
-const heights = [0, 199, 399];
-const widths = [0, 146, 198, 342];
-
 function Materials() {
   return (
     <defs>
       <pattern id="ppym-hatch" width="5" height="5" patternUnits="userSpaceOnUse">
         <path d="M0 5 5 0" stroke={ink} strokeWidth=".65" opacity=".55" />
       </pattern>
-      <pattern id="ppym-brick" width="28" height="14" patternUnits="userSpaceOnUse">
-        <path d="M0 0H28M0 7H28M0 0V7M14 7V14" stroke={ink} strokeWidth=".65" opacity=".75" />
-      </pattern>
-      <pattern id="ppym-stone" width="54" height="19" patternUnits="userSpaceOnUse">
-        <path fill="#928779" d="M0 0H54V19H0Z" />
-        <path fill="#716c60" d="M0 0H18V6H0ZM24 12H45V19H24Z" />
-        <path fill="#b7ae9d" d="M8 6H36V12H8Z" />
-        <path d="M0 0H54M0 6H54M0 12H54M18 0V6M43 0V6M8 6V12M36 6V12M24 12V19M45 12V19" fill="none" stroke="#544f43" strokeWidth=".65" />
-      </pattern>
-      <linearGradient id="ppym-glass" x2=".85" y2="1">
-        <stop stopColor="#202e32" /><stop offset=".57" stopColor="#526465" /><stop offset="1" stopColor="#a7a996" />
-      </linearGradient>
-      <linearGradient id="ppym-timber">
-        <stop stopColor="#784425" /><stop offset=".5" stopColor="#b97241" /><stop offset="1" stopColor="#925129" />
-      </linearGradient>
-      <linearGradient id="ppym-wall" x2="0" y2="1">
-        <stop stopColor="#b5a994" /><stop offset=".25" stopColor="#f7ecd6" /><stop offset="1" stopColor="#e9d7b9" />
-      </linearGradient>
-      <radialGradient id="ppym-light">
-        <stop stopColor="#fff8ba" /><stop offset="1" stopColor="#ffda77" stopOpacity="0" />
-      </radialGradient>
       <radialGradient id="ppym-fade">
         <stop offset=".45" stopColor="white" /><stop offset="1" stopColor="white" stopOpacity="0" />
       </radialGradient>
       <mask id="ppym-contour-limit" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="420">
         <rect width="720" height="420" fill="url(#ppym-fade)" stroke="none" />
       </mask>
-      <g id="ppym-tree">
-        <path d="M-4 0Q0-45-4-94L2-113 3-53 7 1Z" fill="currentColor" strokeWidth="1" />
-        {range(12).map((i) => {
-          const x = (i % 2 ? 1 : -1) * (16 + 25 * Math.sin(i / 3.6));
-          const y = -145 + i * 7;
-          return (
-            <g key={i}>
-              <path d={`M0 ${y+51} Q${x/4} ${y+16} ${x} ${y} m${-x/3} 12 -3 -17`} strokeWidth="1.05" />
-              <g transform={`translate(${x} ${y}) rotate(${i*41})`} fill="currentColor" strokeWidth=".65">
-                <path d="M-24 1q-5-7 3-11-2-8 9-6 2-9 13-4 11-6 14 3 11-2 9 7 9 8-2 12 3 8-10 9-4 12-14 5-13 4-12-6-15 1-10-9Z" fillOpacity=".35" />
-                <path d="M-19-1l4-5 3 2 3-5 4 1m13 18 4-4 4 1 3-5M-10 9l3 2 3-3M4-14l3 3 4-1M0-4l4-2 4 4" />
-              </g>
-            </g>
-          );
-        })}
-      </g>
     </defs>
   );
 }
 
-function Guides() {
-  return (
-    <g strokeWidth=".8" className={styles.guides}>
-      <path opacity=".42" d="M24 118 520 227M24 263 547 378M40 304 352 142M380 380 692 218M378 236 692 73M90 49V333M432 118V404M632 46V289M290 5V102" />
-      <path strokeDasharray="7 5" opacity=".55" d="M261 127V373M45 206 471 300M94 279 290 175 627 248" />
-      <g stroke={brass} strokeWidth="1.35">
-        <path d="M48 120V278M41 118l14 4M41 266l14 4M54 323 413 402M59 330l7-13M230 368l7-13M401 405l7-13M465 371 669 265M474 373l-7-11M665 273l-7-11" />
-        <path d="M66 96H80M73 89V103M648 67H664M656 59V75M261 95V115M251 105H271" />
-      </g>
-    </g>
-  );
-}
+const houseViews = {
+  0: { src: "/images/process/vivienda-01-boceto.webp", className: styles.sketch },
+  3: { src: "/images/process/vivienda-04-obra.webp", className: styles.raise },
+  4: { src: "/images/process/vivienda-05-entrega.webp", className: styles.finish },
+};
 
-function Site({ color = false }) {
-  return (
-    <g className={styles.environment}>
-      <g strokeWidth=".75" opacity=".62">
-        <path d="M12 218 80 185 95 189 124 169 172 151 246 142 370 100 431 106 525 64 552 71 611 54 701 105M14 236 93 208 160 168 241 166 356 129 457 130 598 83 707 121" />
-        <path d="M21 278 290 137 708 227 430 381ZM39 290 409 372M452 377 689 254" />
-      </g>
-      <path d="M40 270 262 152 692 231 440 367 358 361Z" fill={color ? "#adb197" : "url(#ppym-hatch)"} opacity=".43" stroke="none" />
-      <g color={color ? "#708061" : "#a8ac99"} stroke={color ? "#536047" : "#7b8277"}>
-        <use href="#ppym-tree" transform="translate(632 231) scale(.99)" />
-        <use href="#ppym-tree" transform="translate(674 237) scale(.48)" />
-        <use href="#ppym-tree" transform="translate(92 255) scale(1.05)" />
-        <use href="#ppym-tree" transform="translate(147 213) scale(.76)" />
-        <use href="#ppym-tree" transform="translate(42 264) scale(.47)" />
-      </g>
-      <path d="M66 287 421 365 655 243 615 230 362 241Z" fill={ink} opacity=".16" stroke="none" />
-    </g>
-  );
-}
+function House({ step }: { step: keyof typeof houseViews }) {
+  const view = houseViews[step];
 
-function Slab({ roof = false, color = false }) {
-  const lip = roof ? 20 : 38;
-  const low = roof ? -12 : -7;
-  const high = 342 - low;
-  return (
-    <g transform={roof ? "translate(0 -153)" : undefined} strokeWidth="1.35">
-      <g transform={floor}>
-        <rect x={low} y={-lip} width={high-low} height={410+lip} fill={color ? (roof ? "#e1d9c9" : "#d9cfbe") : paper} />
-        {roof ? (
-          <>
-            <rect x="0" y="-8" width="342" height="406" strokeWidth="1" fill={color ? "#cec9bc" : "url(#ppym-hatch)"} />
-            <path d="M0-8 9 0H333L342-8M9 0V388H333V0M0 398l9-10M342 398l-9-10" strokeWidth=".8" />
-          </>
-        ) : range(13).map(i => <path key={i} d={`M${i*28} -38v445`} strokeWidth=".6" opacity=".58" />)}
-      </g>
-      <path d={`M${90+low-lip*.5} ${278+low*.22+lip*.26}l${high-low} ${(high-low)*.22} ${(410+lip)*.5} -${(410+lip)*.26}v8l-${(410+lip)*.5} ${(410+lip)*.26} -${high-low} -${(high-low)*.22}Z`}
-        fill={color ? (roof ? "#343b39" : "#918b7d") : "url(#ppym-hatch)"} />
-      <path transform={floor} d={`M${low} ${-lip}H${high}V410`} strokeWidth="2.8" />
-    </g>
-  );
-}
-
-function WindowFrame({ x, color }: { x: number; color: boolean }) {
-  return (
-    <g transform={`translate(${x} 32)`}>
-      <rect width="67" height="63" fill={color ? "#263130" : paper} />
-      <rect x="3" y="3" width="61" height="57" fill={color ? "url(#ppym-glass)" : "url(#ppym-hatch)"} />
-      <path d="M32 3V60M35 3V60M-2 63H70V66H-2Z" fill={paper} />
-      <path d="M9 40 24 20M12 43 28 22M40 31 55 11M45 32 57 16" stroke={color ? paper : ink} opacity=".74" strokeWidth="1.2" />
-    </g>
-  );
-}
-
-function Exterior({ color }: { color: boolean }) {
-  return (
-    <g strokeWidth="1.45">
-      <g transform={side}>
-        <rect width="399" height="145" fill={color ? "#c5b799" : paper} />
-        <rect width="399" height="145" fill="url(#ppym-hatch)" opacity={color ? ".32" : ".72"} />
-        <rect y="110" width="399" height="35" fill={color ? "url(#ppym-stone)" : "url(#ppym-brick)"} />
-        <WindowFrame x={68} color={color} />
-        <WindowFrame x={264} color={color} />
-        <path d="M390 0V137l8 6M385 0V139l8 6" strokeWidth="2" />
-      </g>
-      <g transform={front}>
-        <rect width="342" height="145" fill={color ? "url(#ppym-wall)" : paper} />
-        <path d="M0 0H342L335 17H0Z" fill={color ? "#a08967" : "url(#ppym-hatch)"} stroke="none" />
-        <rect y="110" width="342" height="35" fill={color ? "url(#ppym-stone)" : "url(#ppym-brick)"} />
-        <WindowFrame x={24} color={color} />
-        <WindowFrame x={251} color={color} />
-        <rect x="144" y="23" width="54" height="122" fill={color ? "#42352c" : paper} />
-        <rect x="147" y="26" width="48" height="116" fill={color ? "url(#ppym-timber)" : "#eee2c8"} />
-        {range(7).map(i => <path key={i} d={`M148 ${38+i*15}h46`} strokeWidth="1.2" opacity=".85" />)}
-        <circle cx="154" cy="87" r="2.8" fill={brass} />
-        {[116, 226].map(x => (
-          <g key={x}>
-            {color && <circle cx={x} cy="47" r="29" stroke="none" fill="url(#ppym-light)" />}
-            <rect x={x-4} y="42" width="8" height="10" fill={ink} />
-          </g>
-        ))}
-        <path d="M3 0V144M6 0V144M0 109H143M198 109H342" />
-      </g>
-      <Slab roof color={color} />
-    </g>
-  );
-}
-
-function Structure() {
   return (
     <>
-      <g className={styles.raise}>
-        {[...heights].reverse().map(depth => (
-          <g key={depth} transform={`translate(${depth*.5} ${depth*-.26})`}>
-            <g transform={front}>
-              {widths.map(x => (
-                <g key={x}>
-                  <path d={`M${x+2} 0v-19m4 19v-19`} stroke={brass} />
-                  <rect x={x-4} width="9" height="145" fill="#e5e2d5" />
-                  <path d={`M${x+5} 0l6 -5V140l-6 5Z`} fill="#999e95" />
-                </g>
-              ))}
-              <path d="M-4 0H347V10H-4Z" fill="#d6d6cb" />
-              {depth === 0 && (
-                <g>
-                  <path d="M0 89H144V145H0ZM202 75H341V145H202Z" fill="#efe0c1" />
-                  <path d="M0 89H144V145H0ZM202 75H341V145H202Z" fill="url(#ppym-brick)" />
-                </g>
-              )}
-            </g>
-          </g>
-        ))}
-        <g transform={side}>
-          <path d="M0 85H399V145H0Z" fill="#e5cfaa" />
-          <path d="M0 85H399V145H0Z" fill="url(#ppym-brick)" />
-        </g>
+      {/* All three drawings share the same roof corners and slab projection. */}
+      <g className={styles.guides} strokeWidth=".8" opacity=".44">
+        <path d="M18 105 522 159M28 321 541 378M36 131 301 4M421 180 688 47M423 395 697 233" />
+        <path d="M66 64V365M466 120V411M650 42V299M280 2V41" />
+        <path strokeDasharray="6 5" d="M278 102V382M25 247 516 300" />
       </g>
-      <g className={styles.assemble}>
-        <g transform="translate(0 -145)">
-          <g transform={floor} strokeWidth="2" fill="#e9e7da">
-            {widths.map(x => <rect key={x} x={x-4} width="10" height="399" />)}
-            {heights.map(y => <rect key={y} x="-4" y={y} width="352" height="10" />)}
-            {range(12).map(i => <path key={i} d={`M${14+28*i} 0V402`} strokeWidth=".9" />)}
-          </g>
-        </g>
-      </g>
-    </>
-  );
-}
 
-function House({ step }: { step: number }) {
-  const color = step === 4;
-  return (
-    <>
-      <Site color={color} />
-      <Guides />
-      <g className={styles.base}>
-        <Slab color={color} />
-      </g>
-      {step === 3 ? <Structure /> : (
-        <>
-          <g className={styles.sketch}><Exterior color={false} /></g>
-          {color && <g className={styles.finish}><Exterior color /></g>}
-        </>
-      )}
-      <g color={color ? "#8b9862" : "#b6b6a6"} stroke="#6b755f" className={styles.environment}>
-        <use href="#ppym-tree" transform="translate(60 292) scale(.26)" />
-        <use href="#ppym-tree" transform="translate(615 274) scale(.33)" />
-        <use href="#ppym-tree" transform="translate(585 290) scale(.21)" />
+      <image href={view.src} x="24" y="4" width="672" height="384" className={view.className} />
+
+      <g className={styles.guides} stroke={brass} strokeWidth="1.25">
+        <path d="M56 351 476 397M62 359l8-14M274 382l8-14M462 403l8-14" />
+        <path d="M476 392 677 272M489 393l-9-12M673 282l-9-12" />
+        <path d="M31 99V330M24 104l14 2M24 320l14 2" />
+        <path d="M58 110h16m-8-8v16M642 72h16m-8-8v16" />
       </g>
     </>
   );
@@ -358,11 +177,11 @@ function FloorPlan() {
 }
 
 const descriptions = [
-  "Boceto en perspectiva de la vivienda de 42 m², con acceso central, dos ventanas y techo plano.",
+  "Boceto a lápiz de la vivienda de 42 m², con acceso central, dos ventanas al frente y techo plano.",
   "Esquema ilustrativo del terreno con curvas de nivel, cuatro puntos de referencia y la huella de la vivienda.",
   "Planta referencial con sala, comedor, cocina, baño y lavandería a la izquierda y dos dormitorios a la derecha.",
-  "Vista esquemática del montaje de columnas, muros y vigas sobre la base de la vivienda.",
-  "Vivienda terminada con puerta de madera, dos ventanas, zócalo de piedra e iluminación de fachada.",
+  "Vivienda en obra con muros de ladrillo, columnas de concreto y vigas expuestas antes de colocar el techo.",
+  "Vivienda terminada con puerta de madera, ventanas con marcos oscuros, zócalo de piedra e iluminación de fachada.",
 ];
 
 export function ProcessDrawing({ step, animate }: { step: number; animate: boolean }) {
@@ -372,8 +191,12 @@ export function ProcessDrawing({ step, animate }: { step: number; animate: boole
       fill="none" stroke={ink} strokeWidth="1.1" strokeLinejoin="round" strokeLinecap="round"
       className={animate ? styles.animated : undefined}
     >
-      <Materials />
-      {step === 1 ? <Survey /> : step === 2 ? <FloorPlan /> : <House step={step} />}
+      {step === 0 || step === 3 || step === 4 ? <House step={step} /> : (
+        <>
+          <Materials />
+          {step === 1 ? <Survey /> : <FloorPlan />}
+        </>
+      )}
     </svg>
   );
 }

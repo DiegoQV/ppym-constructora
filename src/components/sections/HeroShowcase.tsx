@@ -15,13 +15,14 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { TechoPropioLogo } from "@/components/ui/TechoPropioLogo";
 import { HeroArchitecturalStage } from "@/components/sections/HeroArchitecturalStage";
 import { HERO_COPY, HERO_SCENES, type HeroSceneId } from "@/data/hero";
 import { setHeroNavTheme } from "@/lib/hero-theme";
 import { cn } from "@/lib/utils";
+import styles from "./HeroShowcase.module.css";
 
 interface HeroShowcaseProps {
   advisoryUrl: string;
@@ -31,6 +32,38 @@ interface HeroShowcaseProps {
     code: string;
     lookupUrl: string;
   };
+}
+
+function HeroAccreditation({ accreditation, isNight, className }: {
+  accreditation: HeroShowcaseProps["accreditation"];
+  isNight: boolean;
+  className?: string;
+}) {
+  return (
+    <a
+      href={accreditation.lookupUrl}
+      aria-label={`Verificar registro de PPYM como ${accreditation.label} de Techo Propio, ${accreditation.issuer}. ET ${accreditation.code} (se abre en otra pestaña)`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(styles.accreditation, isNight && styles.night, className)}
+    >
+      <TechoPropioLogo variant={isNight ? "dark" : "light"} className={styles.logo} />
+      <span className={styles.details}>
+        <span className={styles.issuer}>{accreditation.issuer}</span>
+        <strong className={styles.authorization}>
+          {accreditation.label}
+          <BadgeCheck aria-hidden className={styles.seal} />
+        </strong>
+        <span className={styles.registry}>
+          <span className="font-mono">ET {accreditation.code}</span>
+          <span className={styles.verify}>
+            <span>Verificar<span className={styles.fullLabel}> registro</span></span>
+            <ArrowUpRight aria-hidden />
+          </span>
+        </span>
+      </span>
+    </a>
+  );
 }
 
 function StageIcon({ id, className }: { id: HeroSceneId; className?: string }) {
@@ -277,7 +310,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
         <div className="relative z-10 flex h-full w-full flex-col justify-between pt-[5.25rem] pb-5 xl:pt-[5.75rem] xl:pb-7">
           <Container className="my-auto">
             {/* LEFT COLUMN — Editorial Typography & Commercial Actions */}
-            <div className="relative z-10 max-w-[22.5rem] py-2 xl:max-w-[26rem] 2xl:max-w-[28.5rem]">
+            <div className={cn(styles.desktopCopy, "relative z-10 max-w-[22.5rem] py-2 xl:max-w-[26rem] 2xl:max-w-[28.5rem]")}>
               {/* Eyebrow */}
               <p
                 className={cn(
@@ -377,73 +410,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                 </a>
               </div>
 
-              {/* Discreet Fondo Mivivienda Accreditation Colophon */}
-              <div
-                className={cn(
-                  "mt-7 flex items-center gap-3.5 border-t pt-5 transition-colors duration-250 xl:mt-9",
-                  isNight
-                    ? "border-white/14"
-                    : activeIndex === 2
-                      ? "border-[#171B1A]/16"
-                      : "border-[#171B1A]/10",
-                )}
-              >
-                <div
-                  className={cn(
-                    "shrink-0 rounded-[3px] border transition-colors duration-250",
-                    isNight
-                      ? "border-white/14 bg-[#162536]/85 p-1"
-                      : "border-[#171B1A]/12 bg-white/95 p-0.5",
-                  )}
-                >
-                  <TechoPropioLogo
-                    variant={isNight ? "dark" : "light"}
-                    className="size-8 sm:size-8"
-                  />
-                </div>
-                <div className="min-w-0 text-[11.5px] leading-snug">
-                  <p
-                    className={cn(
-                      "font-medium transition-colors duration-250",
-                      isNight
-                        ? "text-[#EEF2F6]"
-                        : activeIndex === 2
-                          ? "text-[#171B1A]"
-                          : "text-[#171B1A]/90",
-                    )}
-                  >
-                    {accreditation.label} · {accreditation.issuer}
-                  </p>
-                  <p
-                    className={cn(
-                      "mt-0.5 flex items-center gap-2 font-mono text-[10.5px] tracking-[0.03em] transition-colors duration-250",
-                      isNight
-                        ? "text-[#B0C1D4]"
-                        : activeIndex === 2
-                          ? "text-[#383E39]"
-                          : "text-[#585D57]",
-                    )}
-                  >
-                    <span>ET {accreditation.code}</span>
-                    <span aria-hidden className="opacity-40">
-                      ·
-                    </span>
-                    <a
-                      href={accreditation.lookupUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        "underline decoration-current/40 underline-offset-4 transition-colors",
-                        isNight
-                          ? "hover:text-[#EBC04E] hover:decoration-[#EBC04E]"
-                          : "hover:text-[#8A6114] hover:decoration-[#B88728]",
-                      )}
-                    >
-                      Verificar registro
-                    </a>
-                  </p>
-                </div>
-              </div>
+              <HeroAccreditation accreditation={accreditation} isNight={isNight} className={styles.desktop} />
             </div>
           </Container>
 
@@ -635,7 +602,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
           />
         )}
 
-        <Container className="relative z-10 flex h-full flex-col justify-between pb-[max(0.85rem,env(safe-area-inset-bottom))] pt-[4.5rem] sm:pb-6 sm:pt-[5.25rem] [@media(max-height:540px)]:pt-[4.25rem] [@media(max-height:540px)]:pb-2.5">
+        <Container className="relative z-10 flex h-full flex-col justify-between pb-[max(0.85rem,env(safe-area-inset-bottom))] pt-[4.5rem] sm:portrait:pb-6 sm:portrait:pt-[5.25rem] landscape:pt-[4.25rem] sm:landscape:pt-[4.75rem] landscape:pb-2.5">
           {/* Top Row: Eyebrow + Animated Scroll Cue / Stage Counter (zero overlap even at 360px) */}
           <div className="flex items-center justify-between gap-2">
             <p
@@ -695,13 +662,13 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
           </div>
 
           {/* Main Adaptive Area (Portrait vertical stack OR Compact Landscape 2-column grid on rotated phones) */}
-          <div className="my-auto flex flex-col justify-center gap-2 sm:gap-4 [@media(max-height:540px)]:grid [@media(max-height:540px)]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] [@media(max-height:540px)]:items-center [@media(max-height:540px)]:gap-4">
+          <div className="my-auto flex min-h-0 flex-col justify-center gap-2 sm:gap-4 landscape:grid landscape:flex-1 landscape:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] landscape:grid-rows-[minmax(0,1fr)] landscape:items-center landscape:gap-4">
             {/* Editorial Headline (+ Landscape Description/CTAs) */}
             <div className="min-w-0">
-              <div className="min-h-[clamp(4rem,16.5vw,7.4rem)] [@media(max-height:540px)]:min-h-[4.25rem]">
+              <div className="min-h-[clamp(4rem,16.5vw,7.4rem)] landscape:min-h-0">
                 <h1
                   key={`mobile-${activeScene.id}`}
-                  className="hero-stage-headline font-serif text-[clamp(1.95rem,8.4vw,3.55rem)] leading-[1.02] tracking-[-0.03em] [@media(max-height:540px)]:text-[clamp(1.75rem,4.5vw,2.4rem)]"
+                  className="hero-stage-headline font-serif text-[clamp(1.95rem,8.4vw,3.55rem)] leading-[1.02] tracking-[-0.03em] landscape:text-[clamp(1.75rem,4.5vw,2.4rem)]"
                 >
                   <span
                     className={cn(
@@ -723,7 +690,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
               </div>
 
               {/* Landscape-only compact copy & CTAs (keeps sideways phones clean & balanced) */}
-              <div className="hidden [@media(max-height:540px)]:block">
+              <div className={cn(styles.landscapeActions, "hidden landscape:block")}>
                 <p
                   className={cn(
                     "mt-2 max-w-[34ch] text-xs leading-relaxed transition-colors duration-250",
@@ -767,7 +734,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="-mx-6 touch-pan-y sm:-mx-4 md:mx-0 [@media(max-height:540px)]:mx-0"
+              className="-mx-6 flex min-h-0 touch-pan-y flex-col justify-center sm:-mx-4 md:mx-0 landscape:mx-0 landscape:h-full landscape:gap-2 landscape:py-1"
             >
               <HeroArchitecturalStage
                 variant="mobile"
@@ -775,8 +742,9 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                 activeIndex={activeIndex}
                 reducedMotion={reducedMotion}
                 prefetch={viewportMode === "mobile"}
-                className="mx-auto max-w-[44rem]"
+                className="mx-auto flex min-h-0 max-w-[44rem] flex-col [&>div]:min-h-0"
               />
+              <HeroAccreditation accreditation={accreditation} isNight={isNight} className={styles.landscape} />
             </div>
           </div>
 
@@ -866,8 +834,8 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
               </div>
             </div>
 
-            {/* Portrait Description + Compact Side-by-Side CTAs + Discreet Fondo Mivivienda Colophon */}
-            <div className="space-y-2.5 sm:space-y-4 sm:pr-20 [@media(max-height:540px)]:hidden">
+            {/* Portrait description, actions and accreditation */}
+            <div className="space-y-2.5 sm:space-y-4 sm:pr-20 landscape:hidden">
               <p
                 className={cn(
                   "max-w-[42ch] text-[0.84rem] leading-[1.48] transition-colors duration-250 min-[390px]:text-[0.9rem] min-[390px]:leading-[1.56] sm:text-base",
@@ -878,7 +846,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
               </p>
 
               {/* Side-by-side Action Bar keeps both CTAs cleanly above the fold even on 360x640 phones */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 max-[355px]:gap-x-2 max-[355px]:[&>a]:text-xs max-[355px]:[&>a:first-child]:px-3 sm:gap-x-6">
                 <a
                   href={advisoryUrl}
                   target="_blank"
@@ -909,56 +877,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                 </a>
               </div>
 
-              {/* Mobile Discreet Fondo Mivivienda Colophon */}
-              <div
-                className={cn(
-                  "flex items-center gap-2.5 border-t pt-2.5 transition-colors duration-250 sm:gap-3 sm:pt-3.5",
-                  isNight ? "border-white/14" : "border-[#171B1A]/12",
-                )}
-              >
-                <div
-                  className={cn(
-                    "shrink-0 rounded-[3px] border transition-colors duration-250",
-                    isNight
-                      ? "border-white/14 bg-[#162536]/85 p-1"
-                      : "border-[#171B1A]/12 bg-white/95 p-0.5",
-                  )}
-                >
-                  <TechoPropioLogo
-                    variant={isNight ? "dark" : "light"}
-                    className="size-7 sm:size-8"
-                  />
-                </div>
-                <div className="min-w-0 text-[10.5px] leading-snug sm:text-xs">
-                  <p
-                    className={cn(
-                      "truncate font-medium transition-colors duration-250",
-                      isNight ? "text-[#EEF2F6]" : "text-[#171B1A]/90",
-                    )}
-                  >
-                    {accreditation.label} · {accreditation.issuer}
-                  </p>
-                  <p
-                    className={cn(
-                      "mt-0.5 flex flex-wrap items-center gap-x-1.5 font-mono text-[9.5px] tracking-[0.03em] transition-colors duration-250 sm:text-[11px]",
-                      isNight ? "text-[#B0C1D4]" : "text-[#585D57]",
-                    )}
-                  >
-                    <span>ET {accreditation.code}</span>
-                    <span aria-hidden className="opacity-40">
-                      ·
-                    </span>
-                    <a
-                      href={accreditation.lookupUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline decoration-current/40 underline-offset-4"
-                    >
-                      Verificar registro
-                    </a>
-                  </p>
-                </div>
-              </div>
+              <HeroAccreditation accreditation={accreditation} isNight={isNight} />
             </div>
           </div>
         </Container>

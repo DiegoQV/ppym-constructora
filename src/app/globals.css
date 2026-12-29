@@ -28,9 +28,34 @@
 }
 
 .section-label {
-  font-size: .875rem;
+  font-size: .7rem;
   line-height: 1.25rem;
-  letter-spacing: .08em;
+  letter-spacing: .2em;
+}
+
+.section-title {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: clamp(2.7rem, 4.15vw, 4.2rem);
+  font-weight: 300;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+}
+
+.section-title-accent {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+
+.section-description {
+  font-size: clamp(.95rem, 1.21vw, 1.075rem);
+  line-height: 1.7;
+}
+
+@media (max-width: 63.999rem) {
+  .section-label { font-size: .625rem; }
+  .section-title { font-size: clamp(1.8rem, 8.8vw, 3.35rem); }
+  .section-description { font-size: .91rem; line-height: 1.55; }
 }
 
 .technical-label {
@@ -381,6 +406,11 @@ html { scroll-behavior: smooth; }
 .project-blade:not(.is-active) .project-blade-content { transform: translateY(18px); }
 .project-blade-vertical { height: calc(100% - 5rem); transition: opacity .25s ease; }
 .project-blade-vertical > span { writing-mode: vertical-rl; transform: rotate(180deg); }
+.projects-section .work-gallery h3 {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
 .project-blade:not(.is-active) > .absolute.h-1 { transform: scaleX(.2); transform-origin: left; }
 .project-heading-mask {
   display: block;
@@ -449,6 +479,15 @@ html { scroll-behavior: smooth; }
   overflow: hidden;
   margin: -.04em 0 -.12em;
   padding: .04em 0 .12em;
+}
+/* Keep the italic overhang inside the reveal masks without shifting the text. */
+.project-heading-mask:nth-child(2) {
+  margin-inline: -.12em;
+  padding-inline: .12em;
+}
+.contact-heading-mask:last-child {
+  margin-inline-start: -.12em;
+  padding-inline-start: .12em;
 }
 .contact-heading-line { display: block; opacity: 1; transform: none; will-change: transform, opacity; }
 .contact-brief { clip-path: inset(0 0 0 0); }
@@ -529,12 +568,10 @@ html { scroll-behavior: smooth; }
   .project-heading,
   .equipment-heading {
     margin-top: .45rem;
-    font-size: clamp(2.65rem, 6.2vh, 3.25rem);
-    line-height: .9;
   }
 
-  .projects-heading-block p,
-  .equipment-heading-block p { line-height: 1.4; }
+  .projects-heading-block .technical-label,
+  .equipment-heading-block .technical-label { line-height: 1.4; }
 
   .project-blade-content { padding: 1.5rem 1.75rem; }
   .project-blade-title { font-size: clamp(2.25rem, 5.5vh, 2.8rem); }
@@ -562,7 +599,6 @@ html { scroll-behavior: smooth; }
   }
   .equipment-panel-enter h3 {
     font-size: 1.95rem;
-    line-height: .9;
   }
   .equipment-panel-body {
     margin-block: 0;
@@ -605,18 +641,12 @@ html { scroll-behavior: smooth; }
     gap: 3rem;
     padding-block: 2.5rem;
   }
-  .contact-heading {
-    font-size: clamp(3.5rem, 5.2vw, 4.5rem);
-    line-height: .94;
-  }
   .contact-brief {
     top: 0;
     padding: 1.75rem;
   }
   .contact-brief > p:nth-of-type(2) {
     margin-top: 1.25rem;
-    font-size: 1rem;
-    line-height: 1.55;
   }
   .contact-primary-cta {
     min-height: 3.5rem;

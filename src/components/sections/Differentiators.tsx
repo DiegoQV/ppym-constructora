@@ -59,16 +59,13 @@ export function Differentiators() {
       <div aria-hidden className="technical-grid absolute inset-0 opacity-20" />
 
       <Container className="relative">
-        <p className="technical-label mb-5 text-technical-yellow">
+        <p className="section-label mb-5 text-balance text-technical-yellow">
           Nosotros · Chachapoyas, Amazonas · Desde {company.activitiesStarted}
         </p>
-        <h2
-          id="differentiators-title"
-          className="max-w-2xl font-heading text-[clamp(2rem,4.6vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.055em] text-balance"
-        >
-          Qué puedes esperar de PPYM
+        <h2 id="differentiators-title" className="section-title max-w-2xl">
+          Qué puedes <em className="section-title-accent block">esperar de PPYM</em>
         </h2>
-        <p className="mt-5 max-w-2xl leading-relaxed text-white/85">
+        <p className="section-description mt-5 max-w-2xl text-white/85">
           Somos una constructora y consultora de Chachapoyas. Nuestro equipo coordina la revisión del predio, los trámites, los planos y la construcción.
         </p>
         <a
@@ -86,8 +83,8 @@ export function Differentiators() {
             <li key={title} className="flex items-start gap-3.5 border-t border-white/20 py-4 lg:block lg:py-5">
               <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-technical-yellow lg:mt-0 lg:mb-3" strokeWidth={1.6} />
               <div>
-                <h3 className="font-heading text-lg leading-tight font-semibold tracking-[-0.025em]">{title}</h3>
-                <p className="mt-1.5 text-sm font-medium leading-relaxed text-white/85">{description}</p>
+                <h3 className="font-serif text-xl font-light leading-tight tracking-[-.035em] sm:text-2xl">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-white/85">{description}</p>
               </div>
             </li>
           ))}
