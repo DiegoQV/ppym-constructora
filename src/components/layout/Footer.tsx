@@ -17,7 +17,7 @@ export function Footer() {
               </span>
               <span className="sr-only">{company.legalName}</span>
             </a>
-            <p className="mt-5 max-w-md font-serif text-xl leading-8 tracking-[-.04em] text-white/85 sm:text-2xl">Arquitectura, ingeniería y construcción articuladas <em className="section-title-accent">desde el territorio.</em></p>
+            <p className="heading-wide mt-5 max-w-md text-balance text-xl font-bold leading-tight tracking-[-.03em] text-white/90 sm:text-2xl">Arquitectura, ingeniería y construcción articuladas <em className="not-italic text-technical-yellow">desde el territorio.</em></p>
             <p className="technical-label mt-5 text-technical-yellow">Desde {company.activitiesStarted} · {company.city}, {company.region}</p>
           </div>
 

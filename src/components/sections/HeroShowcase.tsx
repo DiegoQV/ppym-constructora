@@ -16,7 +16,6 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, BadgeCheck } from "lucide-react";
-import localFont from "next/font/local";
 import { Container } from "@/components/ui/Container";
 import { TechoPropioLogo } from "@/components/ui/TechoPropioLogo";
 import { HeroArchitecturalStage } from "@/components/sections/HeroArchitecturalStage";
@@ -24,12 +23,6 @@ import { HERO_COPY, HERO_SCENES, type HeroSceneId } from "@/data/hero";
 import { setHeroNavTheme } from "@/lib/hero-theme";
 import { cn } from "@/lib/utils";
 import styles from "./HeroShowcase.module.css";
-
-const archivo = localFont({
-  src: "../../app/fonts/archivo/archivo-expanded-extrabold-latin.woff2",
-  weight: "800",
-  display: "swap",
-});
 
 interface HeroShowcaseProps {
   advisoryUrl: string;
@@ -281,7 +274,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
   const headline = (
     <h1
       key={activeScene.id}
-      className={cn("hero-stage-headline", archivo.className, styles.headline)}
+      className={cn("hero-stage-headline", styles.headline)}
     >
       <span className={cn("block transition-colors duration-200", isNight ? "text-[#F6F5F0]" : "text-[#171B1A]")}>
         {activeScene.headlineTop}
@@ -459,7 +452,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                 type="button"
                 onClick={handleScrollCueClick}
                 className={cn(
-                  archivo.className,
+                  styles.scrollCue,
                   "group inline-flex min-h-10 items-center gap-3 whitespace-nowrap text-[11px] uppercase tracking-[0.04em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 xl:text-xs",
                   isNight
                     ? "text-[#F6F5F0] hover:text-[#EBC04E] focus-visible:outline-[#EBC04E]"
@@ -619,7 +612,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                   : "Ir a la sección Nosotros"
               }
               className={cn(
-                archivo.className,
+                styles.scrollCue,
                 "inline-flex min-h-6 shrink-0 items-center gap-1 rounded-full bg-[#EBC04E] px-1.5 text-[9px] uppercase text-[#171B1A] transition-colors duration-200 active:bg-[#F2C230] focus-visible:outline-2 focus-visible:outline-offset-2 min-[360px]:px-2.5 sm:min-h-7 sm:gap-1.5 sm:text-[10.5px]",
                 isNight ? "focus-visible:outline-[#EBC04E]" : "focus-visible:outline-[#865B0C]",
               )}

@@ -6,8 +6,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-manrope), Arial, sans-serif;
-  --font-heading: var(--font-manrope), Arial, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-heading: var(--font-archivo), Arial, sans-serif;
   --color-ivory: #f6f5f0;
   --color-charcoal: #171b1a;
   --color-graphite: #1c2024;
@@ -20,9 +19,20 @@
   --color-technical-yellow-hover: #f2c230;
 }
 
+@layer base {
+  h1, h2, h3, h4, nav, button, a {
+    font-family: var(--font-archivo), Arial, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 700;
+    font-variation-settings: "wdth" 106;
+  }
+}
+
 .section-label,
 .technical-label {
-  font-family: var(--font-manrope), Arial, sans-serif;
+  font-family: var(--font-archivo), Arial, sans-serif;
   font-weight: 750;
   text-transform: uppercase;
 }
@@ -34,20 +44,25 @@
 }
 
 .section-title {
-  font-family: var(--font-source-serif), Georgia, serif;
-  font-size: clamp(2.7rem, 4.15vw, 4.2rem);
-  font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: 1.05;
+  font-size: clamp(2.25rem, 3.45vw, 3.35rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 115;
+  letter-spacing: -.035em;
+  line-height: 1.03;
+  text-transform: uppercase;
 }
 
-.section-title-accent {
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: -.035em;
+.section-title em {
+  font-style: normal;
+}
+
+.heading-wide {
+  font-family: var(--font-archivo), Arial, sans-serif;
+  font-variation-settings: "wdth" 112;
 }
 
 .section-description {
+  font-family: var(--font-manrope), Arial, sans-serif;
   font-size: clamp(.95rem, 1.21vw, 1.075rem);
   font-weight: 500;
   line-height: 1.7;
@@ -55,7 +70,11 @@
 
 @media (max-width: 63.999rem) {
   .section-label { font-size: .625rem; }
-  .section-title { font-size: clamp(1.8rem, 8.8vw, 3.35rem); }
+  .section-title { font-size: min(7.45vw, 3rem); }
+  .section-title-long {
+    font-size: min(7.15cqi, 2.85rem);
+    font-variation-settings: "wdth" 105;
+  }
   .section-description { font-size: .91rem; line-height: 1.55; }
 }
 
@@ -407,11 +426,7 @@ html { scroll-behavior: smooth; }
 .project-blade:not(.is-active) .project-blade-content { transform: translateY(18px); }
 .project-blade-vertical { height: calc(100% - 5rem); transition: opacity .25s ease; }
 .project-blade-vertical > span { writing-mode: vertical-rl; transform: rotate(180deg); }
-.projects-section .work-gallery h3 {
-  font-family: var(--font-source-serif), Georgia, serif;
-  font-weight: 500;
-  letter-spacing: -.035em;
-}
+.projects-section .work-gallery h3 { letter-spacing: -.025em; }
 .project-blade:not(.is-active) > .absolute.h-1 { transform: scaleX(.2); transform-origin: left; }
 .project-heading-mask {
   display: block;
@@ -420,6 +435,7 @@ html { scroll-behavior: smooth; }
   margin: -.03em 0 -.11em;
 }
 .project-heading-mask:not(:first-child) { display: inline-block; vertical-align: top; }
+.project-heading { font-size: min(8.25cqi, 3.35rem); }
 .project-heading-line {
   display: block;
   opacity: 1;
@@ -480,15 +496,6 @@ html { scroll-behavior: smooth; }
   overflow: hidden;
   margin: -.04em 0 -.12em;
   padding: .04em 0 .12em;
-}
-/* Keep the italic overhang inside the reveal masks without shifting the text. */
-.project-heading-mask:nth-child(2) {
-  margin-inline: -.12em;
-  padding-inline: .12em;
-}
-.contact-heading-mask:last-child {
-  margin-inline-start: -.12em;
-  padding-inline-start: .12em;
 }
 .contact-heading-line { display: block; opacity: 1; transform: none; will-change: transform, opacity; }
 .contact-brief { clip-path: inset(0 0 0 0); }

@@ -9,9 +9,9 @@ export function Services() {
     <section id="servicios" aria-labelledby="services-title" className={styles.section}>
       <Reveal className={styles.content}>
         <header className={styles.header}>
-          <div>
+          <div className="@container">
             <p className={styles.label}>Nuestros servicios</p>
-            <h2 id="services-title">De la idea <em>a la realidad.</em></h2>
+            <h2 id="services-title" className="section-title">De la idea <em>a la realidad.</em></h2>
           </div>
           <p className={styles.intro}>
             Desde la evaluación del terreno hasta la entrega de tu obra, elige el servicio que necesitas para dar el siguiente paso.

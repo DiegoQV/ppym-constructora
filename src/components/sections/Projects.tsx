@@ -67,8 +67,8 @@ export function Projects() {
             <p className="technical-label text-technical-yellow">Obras realizadas</p>
             <h2 ref={headingRef} id="projects-title" className="project-heading section-title mt-3">
               <span className="project-heading-mask"><span className="project-heading-line">Obras que hablan</span></span>
-              <span className="project-heading-mask section-title-accent"><span className="project-heading-line">por</span></span>{" "}
-              <span className="project-heading-mask project-heading-mask-accent section-title-accent"><span className="project-heading-line">nosotros.</span></span>
+              <span className="project-heading-mask"><span className="project-heading-line">por</span></span>{" "}
+              <span className="project-heading-mask project-heading-mask-accent"><span className="project-heading-line">nosotros.</span></span>
             </h2>
           </div>
           <div className="border-l border-technical-yellow/75 pl-6 lg:mb-1 lg:pl-8">
@@ -97,13 +97,13 @@ export function Projects() {
 
                 <span className="technical-label absolute left-5 top-5 z-10 flex items-center gap-3 bg-charcoal/80 px-3 py-2 text-white lg:left-6 lg:top-6"><span className="text-technical-yellow">{project.number}</span><span>{project.photos.length} fotografías</span></span>
 
-                <span className={cn("project-blade-vertical absolute inset-x-0 bottom-7 z-10 hidden items-center justify-center font-serif text-lg font-medium tracking-[-.03em] text-white lg:flex", selected && "lg:pointer-events-none lg:opacity-0")}><span>{project.name}</span></span>
+                <span className={cn("project-blade-vertical heading-wide absolute inset-x-0 bottom-7 z-10 hidden items-center justify-center text-base font-bold uppercase tracking-[-.02em] text-white lg:flex", selected && "lg:pointer-events-none lg:opacity-0")}><span>{project.name}</span></span>
 
                 <span className={cn("project-blade-content absolute inset-x-0 bottom-0 z-10 block p-7 sm:p-9 lg:p-10 xl:p-12", selected ? "opacity-100" : "lg:pointer-events-none lg:opacity-0")}>
                   <span className="technical-label text-technical-yellow">Obras realizadas por PPYM</span>
                   <span className="mt-4 flex items-end justify-between gap-8">
                     <span>
-                      <span className="project-blade-title block font-serif text-[clamp(2.8rem,4.4vw,5rem)] font-medium leading-[1.05] tracking-[-.04em]">{project.name}</span>
+                      <span className="project-blade-title heading-wide block text-[clamp(1.7rem,8.5vw,4rem)] font-extrabold uppercase leading-[1.05] tracking-[-.035em] lg:text-[clamp(2.25rem,3.65vw,4rem)]">{project.name}</span>
                       <span className="project-blade-description section-description mt-5 block max-w-xl text-white/85">{project.description}</span>
                       <span className="mt-4 inline-flex items-center gap-2 border-b border-technical-yellow/60 pb-1 text-xs font-bold text-technical-yellow">Ver fotografías <ArrowUpRight aria-hidden size={15} /></span>
                     </span>

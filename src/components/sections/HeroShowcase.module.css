@@ -1,3 +1,8 @@
+.headline, .scrollCue {
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+}
+
 .headline {
   font-size: min(10cqi, 3.55rem);
   line-height: 1.02;

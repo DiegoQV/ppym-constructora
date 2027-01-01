@@ -55,7 +55,7 @@ export function Process() {
         <header className={styles.header}>
           <div>
             <p className={styles.label}>Método PPYM</p>
-            <h2 id="process-title">Cada etapa cuenta. <em>Cada detalle importa.</em></h2>
+            <h2 id="process-title" className="section-title section-title-long">Cada etapa cuenta. <em>Cada detalle importa.</em></h2>
           </div>
           <p className={styles.intro}>
             Desde la primera conversación hasta la entrega, te explicamos qué vamos a hacer, qué necesitamos de ti y qué recibirás.

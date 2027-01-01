@@ -237,7 +237,7 @@ export function Navbar() {
                       : "hover:text-[#8A6114] focus-visible:outline-[#B88728]",
                   )}
                 >
-                  <span className="font-serif text-[1.6rem] font-medium tracking-[-0.02em]">
+                  <span className="heading-wide text-[1.5rem] font-extrabold uppercase tracking-[-0.025em]">
                     {item.label}
                   </span>
                   <span

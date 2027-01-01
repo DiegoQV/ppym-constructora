@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Manrope, Source_Serif_4 } from "next/font/google";
+import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -9,10 +10,10 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-source-serif",
+const archivo = localFont({
+  src: "./fonts/archivo/archivo-latin-variable.woff2",
+  weight: "100 900",
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -70,5 +71,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es" className={`${manrope.variable} ${sourceSerif.variable} h-full antialiased`}><body className="flex min-h-full flex-col">{children}</body></html>;
+  return <html lang="es" className={`${manrope.variable} ${archivo.variable} h-full antialiased`}><body className="flex min-h-full flex-col">{children}</body></html>;
 }

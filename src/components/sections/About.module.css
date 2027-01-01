@@ -18,8 +18,9 @@
   padding: clamp(4rem, 7vw, 8rem) var(--right-space) 0 var(--gutter);
 }
 
-.intro { align-self: end; }
+.intro { align-self: end; container-type: inline-size; }
 .label {
+  font-family: var(--font-archivo), Arial, sans-serif;
   display: flex;
   gap: .8rem;
   align-items: center;
@@ -36,18 +37,12 @@
   height: 1px;
   background: currentColor;
 }
-.intro h2 {
-  font-family: var(--font-source-serif), Georgia, serif;
-  font-size: clamp(2.7rem, 4.15vw, 4.2rem);
-  font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: 1.05;
+@media (min-width: 64rem) {
+  .intro h2 { font-size: min(3.05vw, 2.85rem); }
 }
 .intro em {
   display: block;
   color: var(--gold);
-  font-weight: 600;
-  letter-spacing: -.035em;
 }
 .description {
   max-width: 38ch;
@@ -173,7 +168,6 @@
   }
   .intro { grid-area: 1 / 1; }
   .label { font-size: .625rem; margin-bottom: 1rem; }
-  .intro h2 { font-size: clamp(1.8rem, 8.8vw, 3.35rem); }
   .description { font-size: .91rem; line-height: 1.55; max-width: 52ch; margin-top: 1rem; }
   .movie {
     grid-area: 2 / 1;

@@ -100,7 +100,7 @@ export default function PrivacyPage() {
       <Container className="py-16 sm:py-20 lg:grid lg:grid-cols-[.55fr_1fr] lg:gap-20 lg:py-24">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[.2em] text-text-gray">Información legal</p>
-          <h1 className="mt-4 max-w-[10ch] font-heading text-[clamp(3rem,6vw,5.5rem)] font-bold leading-[.9] tracking-[-.07em]">Política de privacidad.</h1>
+          <h1 className="section-title mt-4 max-w-[12ch]">Política de privacidad.</h1>
           <p className="mt-6 max-w-md text-base leading-7 text-text-gray">Última actualización: 16 de noviembre de 2026.</p>
           <div className="mt-8 border-l-2 border-technical-yellow pl-5 text-sm leading-6 text-text-gray lg:sticky lg:top-10">
             Esta política describe el tratamiento asociado a este sitio informativo y a las consultas iniciadas voluntariamente por sus visitantes.

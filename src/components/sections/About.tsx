@@ -142,7 +142,7 @@ export function About() {
       <Reveal className={styles.stage}>
         <div className={styles.intro}>
           <p className={styles.label}>Experiencia PPYM</p>
-          <h2 id="about-title">
+          <h2 id="about-title" className="section-title section-title-long">
             Imagina tu hogar.
             <em>Recorre cada espacio.</em>
           </h2>

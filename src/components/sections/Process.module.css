@@ -21,6 +21,7 @@
   gap: 3rem;
 }
 .label, .kicker, .figure figcaption {
+  font-family: var(--font-archivo), Arial, sans-serif;
   display: flex;
   align-items: center;
   gap: .85rem;
@@ -36,17 +37,18 @@
   width: 2rem;
   background: #bf923e;
 }
-.header h2, .copy h3 {
-  font-family: var(--font-source-serif), Georgia, serif;
-  font-weight: 500;
+.header > div, .copy { container-type: inline-size; }
+.copy h3 {
   line-height: 1.04;
   letter-spacing: -.036em;
 }
 .header h2 {
   margin-top: .95rem;
-  font-size: clamp(2.7rem, min(4.05vw, 6.8svh), 4rem);
 }
-.section em { display: block; color: var(--gold); font-weight: 600; }
+@media (min-width: 64rem) {
+  .header h2 { font-size: min(6.8cqi, 2.85rem); }
+}
+.section em { display: block; color: var(--gold); font-style: normal; }
 .intro, .text > p:last-child {
   max-width: 44ch;
   font-size: clamp(.965rem, 1.15vw, 1.075rem);
@@ -160,7 +162,7 @@
   color: #59615b;
 }
 .text h3 {
-  font-size: clamp(2rem, min(3.22vw, 5.35svh), 3.2rem);
+  font-size: min(10.6cqi, 2.65rem);
   margin-block: 1.15rem;
 }
 .text > p:last-child { max-width: 38ch; min-height: 4.95em; }
@@ -208,14 +210,13 @@
 }
 @media (max-width: 1120px) {
   .content { width: calc(100% - 6rem); }
-  .header h2 { font-size: 4.4vw; }
   .panel { column-gap: 1rem; }
 }
 @media (max-width: 899px) {
   .section { scroll-margin-top: 4.5rem; }
   .content { width: min(38rem, 100% - 2.75rem); padding: 2rem 0 3.5rem; }
   .header { display: block; }
-  .header h2 { font-size: clamp(1.8rem, 8.65vw, 3.1rem); margin-top: .8rem; }
+  .header h2 { margin-top: .8rem; }
   .intro { display: none; }
   .timeline { --node: 2rem; margin: 1.55rem -.5rem .85rem; }
   .timeline button { font-size: clamp(.63rem, 2.7vw, .8rem); gap: .52rem; }
@@ -231,7 +232,7 @@
     border-top: 1px solid var(--line);
   }
   .kicker, .label { font-size: .625rem; }
-  .text h3 { font-size: clamp(1.72rem, 7.75vw, 2.65rem); margin-block: .8rem; }
+  .text h3 { font-size: min(8.5cqi, 2.5rem); margin-block: .8rem; }
   .text > p:last-child { font-size: .93rem; line-height: 1.55; min-height: 4.65em; max-width: 46ch; }
   .controls { margin: .5rem 0 0; gap: 1.15rem; }
   .controls button { font-size: .82rem; gap: .55rem; }
