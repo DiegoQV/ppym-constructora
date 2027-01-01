@@ -85,7 +85,7 @@ export function Equipment() {
         <div role="tablist" aria-label="Capacidades operativas" className="grid grid-cols-2 border-l border-t border-charcoal/15 lg:grid-cols-4">
           {capabilities.map((item, index) => {
             const selected = index === activeIndex;
-            return <button ref={(element) => { tabRefs.current[index] = element; }} key={item.number} id={`equipment-tab-${item.number}`} type="button" role="tab" tabIndex={selected ? 0 : -1} aria-selected={selected} aria-controls="equipment-panel" onClick={() => setActiveIndex(index)} onKeyDown={(event) => handleTabKeyDown(event, index)} className={cn("equipment-tab flex min-h-18 items-center justify-between gap-4 border-b border-r border-charcoal/15 px-4 text-left transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-charcoal sm:px-5", selected ? "bg-technical-yellow" : "bg-[#e9e8e3] hover:bg-white")}><span><span className="technical-label text-charcoal">{item.number}</span><span className="mt-1 block font-heading text-base font-semibold tracking-[-.025em] sm:text-lg">{item.short}</span></span><span className={cn("size-1.5 rounded-full", selected ? "bg-charcoal" : "bg-charcoal/20")} /></button>;
+            return <button ref={(element) => { tabRefs.current[index] = element; }} key={item.number} id={`equipment-tab-${item.number}`} type="button" role="tab" tabIndex={selected ? 0 : -1} aria-selected={selected} aria-controls="equipment-panel" onClick={() => setActiveIndex(index)} onKeyDown={(event) => handleTabKeyDown(event, index)} className={cn("equipment-tab flex min-h-18 items-center justify-between gap-4 border-b border-r border-charcoal/15 px-4 text-left transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-charcoal sm:px-5", selected ? "bg-technical-yellow" : "bg-[#e9e8e3] hover:bg-white")}><span><span className="technical-label text-charcoal">{item.number}</span><span className="mt-1 block font-heading text-base font-bold tracking-[-.025em] sm:text-lg">{item.short}</span></span><span className={cn("size-1.5 rounded-full", selected ? "bg-charcoal" : "bg-charcoal/20")} /></button>;
           })}
         </div>
 
@@ -121,10 +121,10 @@ export function Equipment() {
               <span className="grid size-12 place-items-center border border-white/15 text-technical-yellow"><ActiveIcon aria-hidden className="size-5" strokeWidth={1.35} /></span>
             </div>
             <div className="equipment-panel-body my-auto py-5 lg:py-3">
-              <h3 className="font-serif text-[clamp(2.35rem,2.8vw,3.2rem)] font-light leading-[1.05] tracking-[-.04em]">{active.title}</h3>
+              <h3 className="font-serif text-[clamp(2.35rem,2.8vw,3.2rem)] font-medium leading-[1.05] tracking-[-.04em]">{active.title}</h3>
               <p className="equipment-panel-role mt-3 text-sm font-medium leading-6 text-white/85">{active.role}</p>
               <div className="equipment-applications mt-4 border-t border-white/15">
-                {active.applications.map((application, index) => <p key={application} className="equipment-application flex items-center gap-4 border-b border-white/15 py-2 text-[.82rem] text-white/85"><span className="technical-label text-technical-yellow">0{index + 1}</span>{application}</p>)}
+                {active.applications.map((application, index) => <p key={application} className="equipment-application flex items-center gap-4 border-b border-white/15 py-2 text-[.82rem] font-medium text-white/85"><span className="technical-label text-technical-yellow">0{index + 1}</span>{application}</p>)}
               </div>
             </div>
             <div className="equipment-criterion border-l border-technical-yellow pl-4">

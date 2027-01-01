@@ -54,7 +54,7 @@ export function Contact() {
 
         <div className="contact-main grid gap-10 py-10 sm:py-12 lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:gap-14 lg:py-12">
           <div>
-            <p className="max-w-md text-xs font-bold uppercase leading-6 tracking-[.1em] text-charcoal sm:text-sm">Una conversación concreta para empezar</p>
+            <p className="max-w-md text-xs font-[750] uppercase leading-6 tracking-[.1em] text-charcoal sm:text-sm">Una conversación concreta para empezar</p>
             <h2 id="contact-title" className="contact-heading section-title mt-5 max-w-[11ch]">
               <span className="contact-heading-mask"><span className="contact-heading-line">Hablemos de</span></span>
               <span className="contact-heading-mask"><span className="contact-heading-line">su próximo</span></span>
@@ -64,8 +64,8 @@ export function Contact() {
 
           <div className="contact-brief relative overflow-hidden bg-charcoal p-6 text-white sm:p-9 lg:p-10">
             <span aria-hidden className="absolute right-5 top-4 font-mono text-[4.5rem] leading-none text-white/[.035]">↗</span>
-            <p className="text-xs font-bold uppercase leading-5 tracking-[.1em] text-technical-yellow">Empecemos por su consulta</p>
-            <h3 className="relative mt-5 max-w-[15ch] font-serif text-3xl font-light leading-[1.05] tracking-[-.04em] sm:text-4xl">¿Qué necesita resolver?</h3>
+            <p className="text-xs font-[750] uppercase leading-5 tracking-[.1em] text-technical-yellow">Empecemos por su consulta</p>
+            <h3 className="relative mt-5 max-w-[15ch] font-serif text-3xl font-medium leading-[1.05] tracking-[-.04em] sm:text-4xl">¿Qué necesita resolver?</h3>
             <p className="section-description relative mt-5 max-w-md text-white/85">Cuéntenos qué necesita, dónde está su proyecto y en qué etapa se encuentra.</p>
             <a href={contactUrl} target="_blank" rel="noopener noreferrer" className="contact-primary-cta group relative mt-7 flex min-h-14 items-center justify-between gap-3 bg-technical-yellow px-4 py-4 text-sm font-bold text-charcoal transition-colors hover:bg-technical-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-technical-yellow sm:px-5 sm:text-base">
               <span className="flex items-center gap-2.5"><MessageCircle aria-hidden className="size-5 shrink-0" />Escribir por WhatsApp</span>
@@ -79,11 +79,11 @@ export function Contact() {
           {contactDetails.map(({ label, value, description, action, href, Icon }) => (
             <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined} className="contact-detail group flex items-center justify-between gap-4 py-6 text-charcoal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-charcoal max-md:first:border-b max-md:first:border-charcoal/15">
               <span className="min-w-0">
-                <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.1em] text-charcoal/90"><Icon aria-hidden className="size-4 shrink-0" strokeWidth={2} />{label}</span>
-                <span className="mt-2 block text-base font-semibold leading-6 sm:text-lg">{value}</span>
+                <span className="flex items-center gap-2 text-xs font-[750] uppercase tracking-[.1em] text-charcoal/90"><Icon aria-hidden className="size-4 shrink-0" strokeWidth={2} />{label}</span>
+                <span className="mt-2 block text-base font-bold leading-6 sm:text-lg">{value}</span>
                 {description && <span className="mt-0.5 block text-sm font-medium leading-5 text-charcoal/90">{description}</span>}
               </span>
-              <span className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-medium underline decoration-charcoal/35 underline-offset-4 transition-colors group-hover:decoration-charcoal group-focus-visible:decoration-charcoal">{action}<ArrowUpRight aria-hidden className="size-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+              <span className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-bold underline decoration-charcoal/35 underline-offset-4 transition-colors group-hover:decoration-charcoal group-focus-visible:decoration-charcoal">{action}<ArrowUpRight aria-hidden className="size-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
             </a>
           ))}
         </div>

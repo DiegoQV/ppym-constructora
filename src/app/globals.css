@@ -23,7 +23,7 @@
 .section-label,
 .technical-label {
   font-family: var(--font-manrope), Arial, sans-serif;
-  font-weight: 700;
+  font-weight: 750;
   text-transform: uppercase;
 }
 
@@ -36,19 +36,20 @@
 .section-title {
   font-family: var(--font-source-serif), Georgia, serif;
   font-size: clamp(2.7rem, 4.15vw, 4.2rem);
-  font-weight: 300;
+  font-weight: 500;
   letter-spacing: -.04em;
   line-height: 1.05;
 }
 
 .section-title-accent {
   font-style: italic;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -.035em;
 }
 
 .section-description {
   font-size: clamp(.95rem, 1.21vw, 1.075rem);
+  font-weight: 500;
   line-height: 1.7;
 }
 
@@ -408,7 +409,7 @@ html { scroll-behavior: smooth; }
 .project-blade-vertical > span { writing-mode: vertical-rl; transform: rotate(180deg); }
 .projects-section .work-gallery h3 {
   font-family: var(--font-source-serif), Georgia, serif;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -.035em;
 }
 .project-blade:not(.is-active) > .absolute.h-1 { transform: scaleX(.2); transform-origin: left; }

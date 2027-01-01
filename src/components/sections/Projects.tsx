@@ -54,7 +54,7 @@ export function Projects() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="proyectos" aria-labelledby="projects-title" className={cn("projects-section relative scroll-mt-20 overflow-hidden bg-charcoal py-20 text-white lg:h-[calc(100svh-1.9rem)] lg:min-h-[844px] lg:scroll-mt-24 lg:pt-8 lg:pb-24", headingArmed && "heading-armed", headingVisible && "heading-visible")}>
+    <section ref={sectionRef} id="proyectos" aria-labelledby="projects-title" className={cn("projects-section relative scroll-mt-20 overflow-hidden bg-charcoal py-20 font-medium text-white lg:h-[calc(100svh-1.9rem)] lg:min-h-[844px] lg:scroll-mt-24 lg:pt-8 lg:pb-24", headingArmed && "heading-armed", headingVisible && "heading-visible")}>
       <div aria-hidden className="technical-grid absolute inset-0 opacity-20" />
       <Container className="relative lg:flex lg:h-full lg:flex-col">
         <div className="flex items-center justify-between gap-6 border-b border-white/15 pb-4">
@@ -97,15 +97,15 @@ export function Projects() {
 
                 <span className="technical-label absolute left-5 top-5 z-10 flex items-center gap-3 bg-charcoal/80 px-3 py-2 text-white lg:left-6 lg:top-6"><span className="text-technical-yellow">{project.number}</span><span>{project.photos.length} fotografías</span></span>
 
-                <span className={cn("project-blade-vertical absolute inset-x-0 bottom-7 z-10 hidden items-center justify-center font-serif text-lg font-normal tracking-[-.03em] text-white lg:flex", selected && "lg:pointer-events-none lg:opacity-0")}><span>{project.name}</span></span>
+                <span className={cn("project-blade-vertical absolute inset-x-0 bottom-7 z-10 hidden items-center justify-center font-serif text-lg font-medium tracking-[-.03em] text-white lg:flex", selected && "lg:pointer-events-none lg:opacity-0")}><span>{project.name}</span></span>
 
                 <span className={cn("project-blade-content absolute inset-x-0 bottom-0 z-10 block p-7 sm:p-9 lg:p-10 xl:p-12", selected ? "opacity-100" : "lg:pointer-events-none lg:opacity-0")}>
                   <span className="technical-label text-technical-yellow">Obras realizadas por PPYM</span>
                   <span className="mt-4 flex items-end justify-between gap-8">
                     <span>
-                      <span className="project-blade-title block font-serif text-[clamp(2.8rem,4.4vw,5rem)] font-light leading-[1.05] tracking-[-.04em]">{project.name}</span>
+                      <span className="project-blade-title block font-serif text-[clamp(2.8rem,4.4vw,5rem)] font-medium leading-[1.05] tracking-[-.04em]">{project.name}</span>
                       <span className="project-blade-description section-description mt-5 block max-w-xl text-white/85">{project.description}</span>
-                      <span className="mt-4 inline-flex items-center gap-2 border-b border-technical-yellow/60 pb-1 text-xs font-semibold text-technical-yellow">Ver fotografías <ArrowUpRight aria-hidden size={15} /></span>
+                      <span className="mt-4 inline-flex items-center gap-2 border-b border-technical-yellow/60 pb-1 text-xs font-bold text-technical-yellow">Ver fotografías <ArrowUpRight aria-hidden size={15} /></span>
                     </span>
                     <span className="project-blade-action hidden size-12 shrink-0 place-items-center border border-white/35 text-technical-yellow sm:grid"><ArrowUpRight aria-hidden className="size-5" /></span>
                   </span>

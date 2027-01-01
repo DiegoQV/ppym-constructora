@@ -114,7 +114,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative inline-flex min-h-11 items-center px-3.5 text-[13.5px] font-medium tracking-[0.015em] transition-colors duration-300 after:absolute after:inset-x-3.5 after:bottom-2.5 after:h-px after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:after:scale-x-100",
+                  "relative inline-flex min-h-11 items-center px-3.5 text-[13.5px] font-bold tracking-[0.015em] transition-colors duration-300 after:absolute after:inset-x-3.5 after:bottom-2.5 after:h-px after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:after:scale-x-100",
                   isNight
                     ? "text-[#F6F5F0]/78 after:bg-[#EBC04E] hover:text-[#F6F5F0] focus-visible:outline-[#EBC04E]"
                     : "text-[#171B1A]/75 after:bg-[#B88728] hover:text-[#171B1A] focus-visible:outline-[#B88728]",
@@ -132,7 +132,7 @@ export function Navbar() {
             rel="noopener noreferrer"
             aria-label="Contactar a PPYM por WhatsApp"
             className={cn(
-              "group hidden min-h-[2.75rem] shrink-0 items-center justify-center gap-2.5 px-5 py-2.5 text-[13px] font-semibold tracking-[0.015em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 min-[1180px]:inline-flex",
+              "group hidden min-h-[2.75rem] shrink-0 items-center justify-center gap-2.5 px-5 py-2.5 text-[13px] font-[750] tracking-[0.015em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 min-[1180px]:inline-flex",
               isNight
                 ? "bg-[#EBC04E] text-[#101C29] hover:bg-[#F2C230] focus-visible:outline-[#EBC04E]"
                 : "bg-[#171B1A] text-[#F6F5F0] hover:bg-[#252B29] focus-visible:outline-[#B88728]",
@@ -237,7 +237,7 @@ export function Navbar() {
                       : "hover:text-[#8A6114] focus-visible:outline-[#B88728]",
                   )}
                 >
-                  <span className="font-serif text-[1.6rem] font-light tracking-[-0.02em]">
+                  <span className="font-serif text-[1.6rem] font-medium tracking-[-0.02em]">
                     {item.label}
                   </span>
                   <span
@@ -260,7 +260,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 aria-label="Solicitar asesoría por WhatsApp"
                 className={cn(
-                  "flex min-h-12 w-full items-center justify-center gap-2.5 px-5 py-3 text-sm font-semibold tracking-[0.01em] transition-colors",
+                  "flex min-h-12 w-full items-center justify-center gap-2.5 px-5 py-3 text-sm font-bold tracking-[0.01em] transition-colors",
                   isNight
                     ? "bg-[#EBC04E] text-[#101C29] hover:bg-[#F2C230]"
                     : "bg-[#171B1A] text-[#F6F5F0] hover:bg-[#252B29]",

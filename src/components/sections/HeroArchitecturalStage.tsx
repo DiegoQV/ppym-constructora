@@ -22,6 +22,10 @@ const DESKTOP_BLEED_SIZES = "(min-width: 1600px) 1600px, 100vw";
 const DESKTOP_BLEED_IMG_CLASS =
   "select-none object-cover object-[74%_50%] xl:object-[64%_50%] 2xl:object-center";
 
+// Keep the 16:9 drawing and model clear of the headline on taller screens.
+const DESKTOP_DRAWING_IMG_CLASS =
+  "select-none object-cover [@media(max-aspect-ratio:16/9)]:object-contain";
+
 const DAY_LEFT_VEIL =
   "bg-[linear-gradient(90deg,rgba(246,245,240,0.96)_0%,rgba(246,245,240,0.97)_30%,rgba(246,245,240,0.88)_37%,rgba(246,245,240,0.34)_45%,rgba(246,245,240,0)_54%)] 2xl:bg-[linear-gradient(90deg,rgba(246,245,240,0.86)_0%,rgba(246,245,240,0.97)_18%,rgba(246,245,240,0.97)_36%,rgba(246,245,240,0.84)_42%,rgba(246,245,240,0.28)_49%,rgba(246,245,240,0)_56%)]";
 
@@ -76,7 +80,7 @@ function DesktopBleedScrollLayers({
               unoptimized
               loading="eager"
               fetchPriority="high"
-              className={DESKTOP_BLEED_IMG_CLASS}
+              className={DESKTOP_DRAWING_IMG_CLASS}
               draggable={false}
             />
           </motion.div>
@@ -93,7 +97,7 @@ function DesktopBleedScrollLayers({
                 sizes={DESKTOP_BLEED_SIZES}
                 unoptimized
                 loading="eager"
-                className={DESKTOP_BLEED_IMG_CLASS}
+                className={DESKTOP_DRAWING_IMG_CLASS}
                 draggable={false}
               />
             </motion.div>

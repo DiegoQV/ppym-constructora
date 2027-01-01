@@ -16,6 +16,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, BadgeCheck } from "lucide-react";
+import localFont from "next/font/local";
 import { Container } from "@/components/ui/Container";
 import { TechoPropioLogo } from "@/components/ui/TechoPropioLogo";
 import { HeroArchitecturalStage } from "@/components/sections/HeroArchitecturalStage";
@@ -23,6 +24,12 @@ import { HERO_COPY, HERO_SCENES, type HeroSceneId } from "@/data/hero";
 import { setHeroNavTheme } from "@/lib/hero-theme";
 import { cn } from "@/lib/utils";
 import styles from "./HeroShowcase.module.css";
+
+const archivo = localFont({
+  src: "../../app/fonts/archivo/archivo-expanded-extrabold-latin.woff2",
+  weight: "800",
+  display: "swap",
+});
 
 interface HeroShowcaseProps {
   advisoryUrl: string;
@@ -271,6 +278,19 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
 
   const activeScene = HERO_SCENES[activeIndex] ?? HERO_SCENES[0];
   const isNight = activeIndex === 3;
+  const headline = (
+    <h1
+      key={activeScene.id}
+      className={cn("hero-stage-headline", archivo.className, styles.headline)}
+    >
+      <span className={cn("block transition-colors duration-200", isNight ? "text-[#F6F5F0]" : "text-[#171B1A]")}>
+        {activeScene.headlineTop}
+      </span>
+      <span className={cn("mt-0.5 block transition-colors duration-200", isNight ? "text-[#EBC04E]" : "text-[#9E711D]")}>
+        {activeScene.headlineAccent}
+      </span>
+    </h1>
+  );
 
   return (
     <motion.section
@@ -314,7 +334,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
               {/* Eyebrow */}
               <p
                 className={cn(
-                  "mb-5 flex items-center gap-2.5 whitespace-nowrap text-[10.5px] font-semibold uppercase tracking-[0.15em] transition-colors duration-250 xl:mb-6 xl:gap-3 xl:text-[11px] xl:tracking-[0.2em]",
+                  "mb-5 flex items-center gap-2.5 whitespace-nowrap text-[10.5px] font-[750] uppercase tracking-[0.15em] transition-colors duration-250 xl:mb-6 xl:gap-3 xl:text-[11px] xl:tracking-[0.2em]",
                   isNight ? "text-[#EBC04E]" : "text-[#8A6114]",
                 )}
               >
@@ -328,35 +348,14 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                 <span>{HERO_COPY.eyebrow}</span>
               </p>
 
-              {/* Two-Line Sculptural Editorial Serif Display Headline */}
-              <div className="min-h-[clamp(6.2rem,8.4vw,8.9rem)]">
-                <h1
-                  key={`desktop-${activeScene.id}`}
-                  className="hero-stage-headline font-serif text-[clamp(2.65rem,3.8vw,4.15rem)] leading-[1.02] tracking-[-0.03em]"
-                >
-                  <span
-                    className={cn(
-                      "block whitespace-nowrap font-light transition-colors duration-200",
-                      isNight ? "text-[#F6F5F0]" : "text-[#171B1A]",
-                    )}
-                  >
-                    {activeScene.headlineTop}
-                  </span>
-                  <span
-                    className={cn(
-                      "mt-0.5 block whitespace-nowrap font-normal italic tracking-[-0.02em] transition-colors duration-200",
-                      isNight ? "text-[#EBC04E]" : "text-[#9E711D]",
-                    )}
-                  >
-                    {activeScene.headlineAccent}
-                  </span>
-                </h1>
+              <div className="@container grid min-h-[clamp(6.2rem,8.4vw,8.9rem)] max-w-[26rem] items-center">
+                {headline}
               </div>
 
               {/* Persistent Commercial Description */}
               <p
                 className={cn(
-                  "mt-4 max-w-[34ch] text-[0.95rem] font-normal leading-[1.65] transition-colors duration-250 xl:mt-5 xl:text-[1.03125rem]",
+                  "mt-4 max-w-[34ch] text-[0.95rem] font-medium leading-[1.65] transition-colors duration-250 xl:mt-5 xl:text-[1.03125rem]",
                   isNight ? "text-[#C9D3DE]" : "text-[#535852]",
                 )}
               >
@@ -371,7 +370,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                   rel="noopener noreferrer"
                   aria-label="Solicitar asesoría técnica con PPYM por WhatsApp"
                   className={cn(
-                    "group inline-flex min-h-12 items-center justify-center gap-2.5 px-6 py-3 text-[0.875rem] font-semibold tracking-[0.01em] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4",
+                    "group inline-flex min-h-12 items-center justify-center gap-2.5 px-6 py-3 text-[0.875rem] font-bold tracking-[0.01em] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4",
                     isNight
                       ? "bg-[#EBC04E] text-[#101C29] hover:bg-[#F2C230] focus-visible:outline-[#EBC04E]"
                       : "bg-[#171B1A] text-[#F6F5F0] hover:bg-[#252B29] focus-visible:outline-[#B88728]",
@@ -387,7 +386,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                 <a
                   href="#proyectos"
                   className={cn(
-                    "group inline-flex min-h-12 items-center text-[0.875rem] font-semibold tracking-[0.01em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4",
+                    "group inline-flex min-h-12 items-center text-[0.875rem] font-bold tracking-[0.01em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4",
                     isNight
                       ? "text-[#F6F5F0] hover:text-[#EBC04E] focus-visible:outline-[#EBC04E]"
                       : "text-[#171B1A] hover:text-[#8A6114] focus-visible:outline-[#B88728]",
@@ -437,11 +436,11 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
               <span>{activeScene.visualLabel}</span>
             </p>
 
-            {/* Hairline progress rail */}
+            {/* Scroll progress */}
             <div
               aria-hidden
               className={cn(
-                "relative h-px w-full overflow-hidden transition-colors duration-250",
+                "relative h-0.5 w-full overflow-hidden transition-colors duration-250",
                 isNight ? "bg-white/14" : "bg-[#171B1A]/12",
               )}
             >
@@ -460,34 +459,24 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                 type="button"
                 onClick={handleScrollCueClick}
                 className={cn(
-                  "group inline-flex min-h-10 items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4",
+                  archivo.className,
+                  "group inline-flex min-h-10 items-center gap-3 whitespace-nowrap text-[11px] uppercase tracking-[0.04em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 xl:text-xs",
                   isNight
-                    ? "text-[#B0C1D4] hover:text-[#F6F5F0] focus-visible:outline-[#EBC04E]"
-                    : activeIndex === 0
-                      ? "text-[#171B1A]/85 hover:text-[#171B1A] focus-visible:outline-[#B88728]"
-                      : "text-[#585D57] hover:text-[#171B1A] focus-visible:outline-[#B88728]",
+                    ? "text-[#F6F5F0] hover:text-[#EBC04E] focus-visible:outline-[#EBC04E]"
+                    : "text-[#171B1A] hover:text-[#865B0C] focus-visible:outline-[#B88728]",
                 )}
               >
-                <span
-                  className={cn(
-                    "relative grid size-7 place-items-center rounded-full border transition-colors duration-300",
-                    isNight
-                      ? "border-white/25 group-hover:border-[#EBC04E]"
-                      : activeIndex === 0
-                        ? "border-[#B88728]/65 bg-[#B88728]/[0.07] text-[#8A6114] group-hover:border-[#B88728]"
-                        : "border-[#171B1A]/25 group-hover:border-[#B88728]",
-                  )}
-                >
+                <span className="relative grid size-9 place-items-center rounded-full bg-[#EBC04E] text-[#171B1A] transition-colors duration-200 group-hover:bg-[#F2C230]">
                   {!reducedMotion && activeIndex === 0 && (
                     <motion.span
                       aria-hidden
-                      animate={{ scale: [1, 1.42], opacity: [0.5, 0] }}
+                      animate={{ scale: [1, 1.38], opacity: [0.85, 0] }}
                       transition={{
                         duration: 2.1,
                         repeat: Infinity,
                         ease: "easeOut",
                       }}
-                      className="pointer-events-none absolute inset-0 rounded-full border border-[#B88728]/60"
+                      className="pointer-events-none absolute inset-0 rounded-full border border-[#B88728]"
                     />
                   )}
                   <motion.span
@@ -504,7 +493,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                     }}
                     className="inline-flex"
                   >
-                    <ArrowDown className="size-3.5" />
+                    <ArrowDown className="size-5" strokeWidth={2.5} />
                   </motion.span>
                 </span>
                 <span>
@@ -569,7 +558,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                             damping: 34,
                           }}
                           className={cn(
-                            "absolute -top-[13px] inset-x-0 h-[2px]",
+                            "absolute -top-[14px] inset-x-0 h-[3px]",
                             isNight ? "bg-[#EBC04E]" : "bg-[#B88728]",
                           )}
                         />
@@ -607,7 +596,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
           <div className="flex items-center justify-between gap-2">
             <p
               className={cn(
-                "flex min-w-0 items-center gap-1.5 whitespace-nowrap text-[8.25px] font-semibold uppercase tracking-[0.06em] transition-colors duration-250 min-[390px]:text-[9px] min-[390px]:tracking-[0.08em] min-[450px]:gap-2 min-[450px]:text-[10px] min-[450px]:tracking-[0.13em] sm:text-[11px] sm:tracking-[0.2em]",
+                "flex min-w-0 items-center gap-1.5 whitespace-nowrap text-[8.25px] font-[750] uppercase tracking-[0.06em] transition-colors duration-250 min-[390px]:text-[9px] min-[390px]:tracking-[0.08em] min-[450px]:gap-2 min-[450px]:text-[10px] min-[450px]:tracking-[0.13em] sm:text-[11px] sm:tracking-[0.2em]",
                 isNight ? "text-[#EBC04E]" : "text-[#8A6114]",
               )}
             >
@@ -630,12 +619,9 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                   : "Ir a la sección Nosotros"
               }
               className={cn(
-                "inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 font-mono text-[9px] font-medium tracking-[0.04em] transition-colors duration-250 sm:gap-1.5 sm:px-2.5 sm:py-1 sm:text-[10.5px]",
-                isNight
-                  ? "border-white/18 bg-white/[0.04] text-[#C2D0DF]"
-                  : activeIndex === 0
-                    ? "border-[#B88728]/50 bg-[#B88728]/[0.07] text-[#8A6114]"
-                    : "border-[#171B1A]/15 text-[#585D57]",
+                archivo.className,
+                "inline-flex min-h-6 shrink-0 items-center gap-1 rounded-full bg-[#EBC04E] px-1.5 text-[9px] uppercase text-[#171B1A] transition-colors duration-200 active:bg-[#F2C230] focus-visible:outline-2 focus-visible:outline-offset-2 min-[360px]:px-2.5 sm:min-h-7 sm:gap-1.5 sm:text-[10.5px]",
+                isNight ? "focus-visible:outline-[#EBC04E]" : "focus-visible:outline-[#865B0C]",
               )}
             >
               <motion.span
@@ -652,12 +638,12 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                 }}
                 className="inline-flex"
               >
-                <ArrowDown className="size-2.5 sm:size-3" />
+                <ArrowDown className="size-3.5 sm:size-4" strokeWidth={2.5} />
               </motion.span>
-              <span className="hidden min-[460px]:inline">
+              <span className="hidden min-[360px]:inline">
                 {activeIndex === 0 ? "Desliza" : `${activeScene.number}/04`}
               </span>
-              <span className="min-[460px]:hidden">{activeScene.number}/04</span>
+              <span className="min-[360px]:hidden">{activeScene.number}/04</span>
             </button>
           </div>
 
@@ -665,47 +651,27 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
           <div className="my-auto flex min-h-0 flex-col justify-center gap-2 sm:gap-4 landscape:grid landscape:flex-1 landscape:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] landscape:grid-rows-[minmax(0,1fr)] landscape:items-center landscape:gap-4">
             {/* Editorial Headline (+ Landscape Description/CTAs) */}
             <div className="min-w-0">
-              <div className="min-h-[clamp(4rem,16.5vw,7.4rem)] landscape:min-h-0">
-                <h1
-                  key={`mobile-${activeScene.id}`}
-                  className="hero-stage-headline font-serif text-[clamp(1.95rem,8.4vw,3.55rem)] leading-[1.02] tracking-[-0.03em] landscape:text-[clamp(1.75rem,4.5vw,2.4rem)]"
-                >
-                  <span
-                    className={cn(
-                      "block font-light transition-colors duration-200",
-                      isNight ? "text-[#F6F5F0]" : "text-[#171B1A]",
-                    )}
-                  >
-                    {activeScene.headlineTop}
-                  </span>
-                  <span
-                    className={cn(
-                      "mt-0.5 block font-normal italic tracking-[-0.02em] transition-colors duration-200",
-                      isNight ? "text-[#EBC04E]" : "text-[#9E711D]",
-                    )}
-                  >
-                    {activeScene.headlineAccent}
-                  </span>
-                </h1>
+              <div className="@container min-h-[clamp(4rem,16.5vw,7.4rem)] landscape:min-h-0">
+                {headline}
               </div>
 
               {/* Landscape-only compact copy & CTAs (keeps sideways phones clean & balanced) */}
               <div className={cn(styles.landscapeActions, "hidden landscape:block")}>
                 <p
                   className={cn(
-                    "mt-2 max-w-[34ch] text-xs leading-relaxed transition-colors duration-250",
+                    "mt-2 max-w-[34ch] text-xs font-medium leading-relaxed transition-colors duration-250",
                     isNight ? "text-[#C9D3DE]" : "text-[#535852]",
                   )}
                 >
                   {HERO_COPY.description}
                 </p>
-                <div className="mt-3 flex items-center gap-3">
+                <div className="mt-3 flex items-center gap-3 max-[600px]:tracking-[-.015em]">
                   <a
                     href={advisoryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn(
-                      "inline-flex min-h-9 items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                      "inline-flex min-h-9 items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold transition-colors",
                       isNight
                         ? "bg-[#EBC04E] text-[#101C29]"
                         : "bg-[#171B1A] text-[#F6F5F0]",
@@ -717,7 +683,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                   <a
                     href="#proyectos"
                     className={cn(
-                      "inline-flex min-h-9 items-center gap-1 border-b pb-0.5 text-xs font-semibold transition-colors",
+                      "inline-flex min-h-9 items-center gap-1 border-b pb-0.5 text-xs font-bold transition-colors",
                       isNight
                         ? "border-white/30 text-[#F6F5F0]"
                         : "border-[#171B1A]/30 text-[#171B1A]",
@@ -755,7 +721,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
               <div
                 aria-hidden
                 className={cn(
-                  "h-px w-full overflow-hidden transition-colors duration-250",
+                  "h-0.5 w-full overflow-hidden transition-colors duration-250",
                   isNight ? "bg-white/14" : "bg-[#171B1A]/12",
                 )}
               >
@@ -823,7 +789,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                         <span
                           aria-hidden
                           className={cn(
-                            "absolute -top-[7px] inset-x-1 h-[2px] sm:-top-[9px]",
+                            "absolute -top-[8px] inset-x-1 h-[3px] sm:-top-[10px]",
                             isNight ? "bg-[#EBC04E]" : "bg-[#B88728]",
                           )}
                         />
@@ -838,7 +804,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
             <div className="space-y-2.5 sm:space-y-4 sm:pr-20 landscape:hidden">
               <p
                 className={cn(
-                  "max-w-[42ch] text-[0.84rem] leading-[1.48] transition-colors duration-250 min-[390px]:text-[0.9rem] min-[390px]:leading-[1.56] sm:text-base",
+                  "max-w-[42ch] text-[0.84rem] font-medium leading-[1.48] transition-colors duration-250 min-[390px]:text-[0.9rem] min-[390px]:leading-[1.56] sm:text-base",
                   isNight ? "text-[#C9D3DE]" : "text-[#535852]",
                 )}
               >
@@ -853,7 +819,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                   rel="noopener noreferrer"
                   aria-label="Solicitar asesoría técnica con PPYM por WhatsApp"
                   className={cn(
-                    "group inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 text-[0.8125rem] font-semibold tracking-[0.01em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 min-[390px]:min-h-12 min-[390px]:px-5 min-[390px]:text-sm",
+                    "group inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 text-[0.8125rem] font-bold tracking-[0.01em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 min-[390px]:min-h-12 min-[390px]:px-5 min-[390px]:text-sm",
                     isNight
                       ? "bg-[#EBC04E] text-[#101C29] active:bg-[#F2C230] focus-visible:outline-[#EBC04E]"
                       : "bg-[#171B1A] text-[#F6F5F0] active:bg-[#252B29] focus-visible:outline-[#B88728]",
@@ -866,7 +832,7 @@ export function HeroShowcase({ advisoryUrl, accreditation }: HeroShowcaseProps) 
                 <a
                   href="#proyectos"
                   className={cn(
-                    "inline-flex min-h-11 items-center justify-center gap-1.5 border-b pb-0.5 text-[0.8125rem] font-semibold tracking-[0.01em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 min-[390px]:text-sm",
+                    "inline-flex min-h-11 items-center justify-center gap-1.5 border-b pb-0.5 text-[0.8125rem] font-bold tracking-[0.01em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 min-[390px]:text-sm",
                     isNight
                       ? "border-white/30 text-[#F6F5F0] hover:border-[#EBC04E] focus-visible:outline-[#EBC04E]"
                       : "border-[#171B1A]/25 text-[#171B1A] hover:border-[#B88728] focus-visible:outline-[#B88728]",

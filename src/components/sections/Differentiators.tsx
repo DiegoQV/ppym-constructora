@@ -72,7 +72,7 @@ export function Differentiators() {
           href={technicalEntity.lookupUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 text-sm text-technical-yellow underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-technical-yellow underline-offset-4 hover:underline"
         >
           {technicalEntity.label} · {technicalEntity.issuer} · ET {technicalEntity.code}
           <ArrowUpRight aria-hidden className="size-4 shrink-0" />
@@ -83,8 +83,8 @@ export function Differentiators() {
             <li key={title} className="flex items-start gap-3.5 border-t border-white/20 py-4 lg:block lg:py-5">
               <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-technical-yellow lg:mt-0 lg:mb-3" strokeWidth={1.6} />
               <div>
-                <h3 className="font-serif text-xl font-light leading-tight tracking-[-.035em] sm:text-2xl">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/85">{description}</p>
+                <h3 className="font-serif text-xl font-medium leading-tight tracking-[-.035em] sm:text-2xl">{title}</h3>
+                <p className="mt-1.5 text-sm font-medium leading-relaxed text-white/85">{description}</p>
               </div>
             </li>
           ))}
@@ -94,7 +94,7 @@ export function Differentiators() {
           href={projectUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-12 items-center gap-2.5 bg-technical-yellow px-4 py-2 text-sm font-semibold text-charcoal transition-colors hover:bg-technical-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-technical-yellow sm:mt-6"
+          className="mt-4 inline-flex min-h-12 items-center gap-2.5 bg-technical-yellow px-4 py-2 text-sm font-bold text-charcoal transition-colors hover:bg-technical-yellow-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-technical-yellow sm:mt-6"
         >
           Solicitar orientación por WhatsApp
           <ArrowUpRight aria-hidden className="size-4 shrink-0" />

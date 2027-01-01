@@ -1,3 +1,10 @@
+.headline {
+  font-size: min(10cqi, 3.55rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+
 .accreditation {
   --accent: #865b0c;
   --rule: #b88728;
