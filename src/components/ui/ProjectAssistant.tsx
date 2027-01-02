@@ -7,10 +7,12 @@ import { ArrowUp, ArrowUpRight, RotateCcw, X, ZoomIn } from "lucide-react";
 import { WorkGallery } from "@/components/ui/WorkGallery";
 import { company, officeMap } from "@/data/company";
 import type { WorkPhoto } from "@/data/projects";
-import { catalogReply, photos, shortcuts, type Turn } from "@/lib/project-chat";
+import { catalogReply, containsDni, housingSummary, photos, shortcuts, type Turn } from "@/lib/project-chat";
+import { housingModules } from "@/data/techo-propio";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 
-const greeting: Turn = { role: "assistant", text: "Hola, soy el asistente virtual de PPYM. ¿Quieres construir, conocer nuestras viviendas o consultar por un trámite?" };
+const greeting: Turn = { role: "assistant", text: "¡Hola! Soy el asistente de PPYM. Puedo orientarte sobre Techo Propio, mostrarte nuestras viviendas o ayudarte con otro proyecto. ¿Qué necesitas?" };
+const layout = housingModules.find(model => model.layout);
 const chip = "rounded-full border border-charcoal/20 bg-white px-3 py-2 text-xs font-semibold hover:border-charcoal";
 type Gallery = { items: WorkPhoto[]; index: number };
 
@@ -34,6 +36,8 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
   const note = useRef<HTMLTextAreaElement>(null);
   const reviewingContact = handoff !== null;
   const reference = photos.find(photo => photo.src === selected);
+  const latest = turns.at(-1);
+  const suggestions = turns.length === 1 ? shortcuts : latest?.suggestions;
 
   useEffect(() => {
     if (!open) return;
@@ -57,7 +61,15 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
     };
   }, [open, headerLauncher]);
   useEffect(() => {
-    if (open && feed.current) feed.current.scrollTop = feed.current.scrollHeight;
+    const container = feed.current;
+    if (!open || !container) return;
+    const last = container.querySelector('[role="log"]')?.lastElementChild;
+    if (!last || reviewingContact || busy || failedPrompt) {
+      container.scrollTop = container.scrollHeight;
+      return;
+    }
+    // Mantener visible el inicio de las respuestas largas incluso con el teclado abierto.
+    container.scrollTop += last.getBoundingClientRect().top - container.getBoundingClientRect().top - 12;
   }, [turns, busy, failedPrompt, open, reviewingContact]);
   useEffect(() => () => pending.current?.abort(), []);
 
@@ -69,16 +81,16 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
   }
 
   async function send(input: string, local = false, retry = false) {
-    const text = input.trim();
+    const text = containsDni(input) ? "Consultar con DNI" : input.trim();
     if (!text || pending.current) return;
     const history: Turn[] = retry ? turns : [...turns, { role: "user", text }];
     setTurns(history); setFailedPrompt(null); setHandoff(null);
     if (!retry) setDraft("");
     const catalog = catalogReply(text, selected, turns);
-    const housingAnswer = catalog.techoPropio && !catalog.photos?.length;
+    const housingAnswer = !!catalog.techoPropio;
     if (catalog.directions || housingAnswer || local || shortcuts.includes(text)) {
       setTurns([...history, { role: "assistant", ...catalog }]);
-      if (housingAnswer) setSummary(previous => [previous, text].filter(Boolean).join("\n").slice(-800));
+      if (housingAnswer) setSummary(housingSummary(catalog));
       return;
     }
     const controller = new AbortController();
@@ -86,14 +98,20 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
     setBusy(true);
     const timeout = setTimeout(() => controller.abort(), 16000);
     try {
+      // No enviar las respuestas personales del cuestionario a proveedores externos.
+      const recent = history.slice(-10).map(({ role, text, photos, techoPropio, step }, i, list) => {
+        const answer = list[i + 1];
+        if (role === "user" && answer?.techoPropio) return { role, text: housingSummary(answer) };
+        return { role, text, photos, techoPropio, step };
+      });
       const result = await fetch("/api/asistente", {
         method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
-        body: JSON.stringify({ history: history.slice(-10), summary, selected }),
+        body: JSON.stringify({ history: recent, summary, selected }),
       });
       if (!result.ok) throw new Error("unavailable");
       const reply = await result.json();
       if (pending.current !== controller) return;
-      setTurns([...history, { role: "assistant", text: reply.text, photos: reply.photos, contact: reply.contact, links: reply.links, techoPropio: reply.techoPropio ?? catalog.techoPropio, registration: catalog.registration }]);
+      setTurns([...history, { role: "assistant", text: reply.text, photos: reply.photos, contact: reply.contact, links: reply.links, techoPropio: reply.techoPropio ?? catalog.techoPropio, registration: catalog.registration, suggestions: reply.suggestions, step: reply.step, topic: reply.topic }]);
       setSummary(reply.summary);
     } catch {
       if (pending.current !== controller) return;
@@ -112,11 +130,11 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
     setFailedPrompt(null);
   }
 
-  function prepareContact() {
-    const details = summary
+  function prepareContact(turn = latest) {
+    const details = turn?.techoPropio ? housingSummary(turn) : summary
       ? [summary, failedPrompt].filter(Boolean).join("\n")
       : turns.filter(t => t.role === "user" && !shortcuts.includes(t.text)).slice(-4).map(t => t.text).join("\n");
-    setHandoff(["Hola, quisiera consultar sobre un proyecto con PPYM.", details, reference && "Foto de referencia: " + reference.caption].filter(Boolean).join("\n\n"));
+    setHandoff(["Hola, equipo de PPYM.", details || "Quisiera consultar sobre un proyecto.", reference && "Foto de referencia: " + reference.caption].filter(Boolean).join("\n\n"));
     requestAnimationFrame(() => note.current?.focus());
   }
 
@@ -145,6 +163,13 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
             return <div key={index} className={turn.role === "user" ? "ml-9 flex justify-end" : "mr-3"}>
               <div className={turn.role === "user" ? "rounded-2xl rounded-br-sm bg-charcoal px-4 py-3 text-white" : "min-w-0 rounded-2xl rounded-bl-sm border border-charcoal/10 bg-white p-3.5"}>
                 <p className="whitespace-pre-line wrap-anywhere text-[15px] leading-relaxed">{turn.text}</p>
+                {layout?.layout && turn.links?.some(link => link.href === layout.layout) && (
+                  <a href={layout.layout} target="_blank" rel="noopener noreferrer" aria-label="Ampliar distribución de 42 m²"
+                    className="relative mt-3 block overflow-hidden rounded-xl border border-charcoal/10">
+                    <Image src={layout.layout} width={862} height={950} alt="Distribución de 42 m² con dos dormitorios, sala, cocina, comedor, baño y lavandería" unoptimized className="h-44 w-full object-contain" />
+                    <ZoomIn aria-hidden className="absolute right-2 bottom-2 rounded bg-charcoal/80 p-1 text-white" />
+                  </a>
+                )}
                 {!!items.length && <div aria-label="Fotografías de PPYM" className="mt-3 flex snap-x gap-2 overflow-x-auto pb-2">
                   {items.map((photo, i) => <button key={photo.src} type="button" aria-label={"Ampliar " + photo.caption} onClick={() => { setSelected(photo.src); setGallery({ items, index: i }); }}
                     className="w-[86%] max-w-64 shrink-0 snap-start overflow-hidden rounded-lg border border-charcoal/10 text-left">
@@ -174,7 +199,7 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
                     ))}
                   </div>
                 )}
-                {turn.contact && <button type="button" onClick={prepareContact} className={chip + " mt-3"}>Preparar consulta</button>}
+                {turn.contact && <button type="button" onClick={() => prepareContact(turn)} className="mt-3 rounded-lg bg-technical-yellow px-3 py-2.5 text-sm font-bold hover:brightness-95">Preparar consulta por WhatsApp</button>}
               </div>
             </div>;
           })}
@@ -189,11 +214,13 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
             </div>
           </div>
         )}
-        {turns.length === 1 && <div className="mt-3 flex flex-wrap gap-2">{shortcuts.map(label => <button type="button" key={label} disabled={busy} onClick={() => send(label, true)} className={chip}>{label}</button>)}</div>}
+        {!reviewingContact && !!suggestions?.length && <div className="mt-3 flex flex-wrap gap-2">{suggestions.map(label => <button type="button" key={label} disabled={busy} onClick={() => send(label, true)} className={chip + " min-h-10 hover:bg-technical-yellow/10"}>{label}</button>)}</div>}
         {handoff !== null && <div className="mt-4 rounded-xl border border-charcoal/15 bg-white p-3">
           <label htmlFor="ppym-handoff" className="font-heading text-sm font-bold">Tu consulta para el equipo</label>
           <textarea id="ppym-handoff" ref={note} rows={4} value={handoff} onChange={e => setHandoff(e.target.value)} className="my-2 block w-full rounded border border-charcoal/20 p-2 text-base" />
-          <a href={createWhatsAppUrl(company.phone, handoff)} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg bg-technical-yellow px-3 py-2 text-sm font-semibold">Abrir WhatsApp</a>
+          {containsDni(handoff) ? <p role="alert" className="text-sm font-semibold">Por seguridad, retira el número de documento antes de continuar.</p> :
+            <a href={createWhatsAppUrl(company.phone, handoff)} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg bg-technical-yellow px-3 py-2 text-sm font-semibold">Abrir WhatsApp</a>}
+          <button type="button" onClick={() => setHandoff(null)} className="ml-3 p-2 text-xs font-semibold underline">Volver al chat</button>
         </div>}
       </div>
       <footer className="shrink-0 border-t border-charcoal/10 bg-white p-3">
@@ -202,8 +229,8 @@ export function ProjectAssistant({ open, onOpenChange, headerLauncher }: {
           <input aria-label="Tu mensaje" placeholder="Escribe tu consulta…" maxLength={1000} value={draft} onChange={e => setDraft(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-charcoal/20 bg-warm-white px-3 py-2.5 text-base focus:outline-charcoal" />
           <button aria-label="Enviar mensaje" disabled={busy || !draft.trim()} className="grid size-11 place-items-center rounded-xl bg-technical-yellow disabled:opacity-40"><ArrowUp size={21}/></button>
         </form>
-        <p className="mt-2 text-[11px] leading-4 text-text-gray">Los proveedores de IA procesan tus mensajes. Evita incluir datos sensibles. <Link href="/privacidad" className="underline">Privacidad</Link></p>
-        <button type="button" disabled={busy} onClick={prepareContact} className="mt-1 py-1.5 text-xs font-semibold underline decoration-technical-yellow underline-offset-4">Hablar con el equipo</button>
+        <p className="mt-2 text-[11px] leading-4 text-text-gray">Evita compartir tu DNI o datos sensibles. Algunas consultas se procesan con IA. <Link href="/privacidad" className="underline">Privacidad</Link></p>
+        {!reviewingContact && <button type="button" disabled={busy} onClick={() => prepareContact()} className="mt-1 py-1.5 text-xs font-semibold underline decoration-technical-yellow underline-offset-4">Hablar con el equipo</button>}
       </footer>
       {gallery && <WorkGallery collection={{ number: "", name: "Fotos de tu consulta", description: "", photos: gallery.items }} initialIndex={gallery.index} onSelect={setSelected} onClose={() => setGallery(null)} />}
     </section>}

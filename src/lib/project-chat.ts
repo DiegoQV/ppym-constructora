@@ -4,6 +4,7 @@ import { stages } from "@/data/process";
 import { company } from "@/data/company";
 import { technicalEntity } from "@/data/navigation";
 import { techoPropioReply, type TechoPropioContext } from "@/lib/techo-propio-chat";
+import { housingAnswers, type HousingStep } from "@/lib/housing-screening";
 
 // PPYM identifies the exteriors in Viviendas as works carried out under Techo Propio.
 export const techoPropioHomes = workCollections.find(collection => collection.name === "Viviendas")?.photos ?? [];
@@ -19,10 +20,21 @@ export type Reply = {
   directions?: boolean;
   registration?: "documents" | "review";
   techoPropio?: TechoPropioContext;
+  suggestions?: string[];
+  step?: HousingStep;
+  topic?: string;
 };
 export type Turn = Reply & { role: "user" | "assistant" };
 
-export const shortcuts = ["Módulos Techo Propio", "Requisitos Techo Propio", "Consultar Techo Propio con DNI", "Ver viviendas", "Consultar servicios", "Cómo empezar", "Cómo llegar"];
+export const shortcuts = ["Requisitos Techo Propio", "Revisar mi caso", "Consultar con DNI", "Módulos y planos", "Bono y ahorro", "Ya postulé", "Ver viviendas", "Consultar servicios", "Cómo empezar", "Cómo llegar"];
+export function containsDni(text: string) {
+  return /(?:^|\D)\d(?:[ .-]?\d){7}(?!\d)/.test(text.normalize("NFKC"));
+}
+
+export function housingSummary(reply: Reply) {
+  const preference = typeof reply.techoPropio === "number" ? " Me interesa el módulo de " + reply.techoPropio + " m²." : "";
+  return "Quisiera consultar sobre " + (reply.topic ?? "Techo Propio") + "." + preference;
+}
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const genericServiceTerms = new Set([
   "como", "construccion", "esta", "estan", "este", "esto", "hacer", "hago", "hola",
@@ -91,6 +103,7 @@ function landRegistrationReply(query: string, previousReply: Turn | undefined): 
 }
 
 export function catalogReply(input: string, selected: string, history: readonly Turn[] = []): Reply {
+  if (containsDni(input)) return { ...housingAnswers.dni, techoPropio: "program" };
   const location = officeLocationReply(input);
   if (location) return location;
 
@@ -100,9 +113,6 @@ export function catalogReply(input: string, selected: string, history: readonly 
   const construction = /\b(?:construccion|construir|edificar|edificacion)\b/.test(query);
   const wantsPhotos = /\b(?:ver|muestra\w*|ensena\w*|fotos?|imagenes|galeria|ejemplos?)\b/.test(query);
   if (query === "consultar servicios" || query === "servicios") return { text: "Podemos ayudarte con:\n" + services.map(s => "• " + s.title).join("\n") };
-  if (/acredit|entidad tecnica|codigo (?:de )?et/.test(query)) {
-    return { text: accreditation + " Nuestro código de Entidad Técnica es " + technicalEntity.code + "." };
-  }
   if (/cotiz|precio|cuanto cuesta|presupuesto|whatsapp|hablar con (?:un |el )?asesor|plazo/.test(query)) {
     return { text: "El equipo puede evaluar el alcance y confirmar costos y plazos. Puedes revisar tu consulta antes de enviarla por WhatsApp.", contact: true };
   }
@@ -111,9 +121,6 @@ export function catalogReply(input: string, selected: string, history: readonly 
   if ((!construction || wantsPhotos) && /un (nivel|piso)|1 piso/.test(query)) {
     const item = techoPropioHomes.find(p => p.caption === "Vivienda de un nivel");
     if (item) return { text: "Construimos esta vivienda de un nivel con el programa Techo Propio. " + accreditation, photos: [item.src], techoPropio: "program" };
-  }
-  if (/techo propio/.test(query) && !wantsPhotos) {
-    return { text: accreditation + " ¿Te gustaría ver viviendas que construimos con el programa o contarnos qué necesitas para tu proyecto?" };
   }
   const collection = /interior|cocina|sala/.test(query) ? workCollections[1]
     : /acabado|baño|bano|revestimiento/.test(query) ? workCollections[2]

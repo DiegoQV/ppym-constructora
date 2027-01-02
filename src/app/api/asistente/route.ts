@@ -3,14 +3,15 @@ import { company } from "@/data/company";
 import { stages } from "@/data/process";
 import { capabilities } from "@/data/equipment";
 import { housingModules, techoPropio } from "@/data/techo-propio";
-import { accreditation, catalogReply, photos, techoPropioHomes, type Turn } from "@/lib/project-chat";
+import { accreditation, catalogReply, containsDni, housingSummary, photos, techoPropioHomes, type Turn } from "@/lib/project-chat";
+import { housingAnswers, housingSteps } from "@/lib/housing-screening";
 import { technicalEntity } from "@/data/navigation";
 
 const catalog = {
   empresa: { nombre: company.legalName, direccion: company.address, ciudad: company.city, region: company.region, telefono: company.displayPhone },
   servicios: services.map(({ title, description, items }) => ({ title, description, items })),
   acreditacion: { descripcion: accreditation, codigoET: technicalEntity.code },
-  techoPropio: { ...techoPropio, modulosPPYM: housingModules },
+  techoPropio: { ...techoPropio, modulosPPYM: housingModules, orientacion: Object.values(housingAnswers).map(answer => answer.text) },
   proceso: stages,
   equipos: capabilities.map(({ title, role, applications }) => ({ title, role, applications })),
   fotos: photos.map(photo => ({
@@ -21,7 +22,8 @@ const catalog = {
 const instructions = `Eres el asistente de proyectos de PPYM en Perú. Conversa en español natural y breve.
 Responde primero a la pregunta y usa los datos ya compartidos, incluidas correcciones. Haz como máximo una pregunta si aporta algo.
 Usa únicamente el catálogo para afirmar datos de la empresa. No inventes precios, plazos, disponibilidad, permisos, medidas, ubicaciones de obras ni requisitos legales.
-Cuando respondas sobre Techo Propio, usa la modalidad Construcción en Sitio Propio. Los montos de referencia corresponden a la convocatoria indicada en el catálogo. Para cambios en una vivienda, ofrece orientación con PPYM como Entidad Técnica. Menciona planos o vistas 3D publicados solo si el módulo tiene el archivo correspondiente. Las fotos del catálogo no identifican el módulo de la vivienda.
+Para Techo Propio, distingue construcción en sitio propio y compra de vivienda nueva en un proyecto registrado. Evita atribuir a PPYM ventas de terrenos o casas. Usa fechas y valores solo con el año de contrato y convocatoria del catálogo. No puedes consultar cupos en tiempo real. Distingue inscripción, elegibilidad, asignación, desembolso y entrega.
+Para modificar una vivienda, ofrece una revisión con PPYM como Entidad Técnica. Las medidas son referenciales. Nunca recomiendes profundidad de cimentación, ampliaciones o capacidad estructural sin evaluación profesional. Menciona distribuciones y recorridos publicados solo si el módulo tiene el archivo correspondiente. Las fotos del catálogo no identifican el módulo. No inventes enlaces, planos ni documentación.
 Si preguntan por verificar con DNI, distingue la consulta de apoyo habitacional previo del seguimiento de una postulación presentada. La primera ayuda a comprobar uno de los requisitos. El Fondo Mivivienda evalúa la postulación. Indica que ingresen sus datos en el portal oficial y evita pedir números de documento en el chat.
 Si quieren ver obras, devuelve en fotos los identificadores exactos de las imágenes pertinentes, en orden, sin enlaces en el texto.
 Al presentar por primera vez una fachada identificada con Techo Propio, cuenta que PPYM construyó esa vivienda con el programa y menciona brevemente su acreditación vigente. Si preguntan por la acreditación, comparte su código exacto.
@@ -179,6 +181,7 @@ function isTurn(item: Turn): boolean {
   return !!item && ["user", "assistant"].includes(item.role) && typeof item.text === "string"
     && item.text.trim().length > 0 && item.text.length <= 1500
     && (item.techoPropio === undefined || item.techoPropio === "program" || item.techoPropio === 42 || item.techoPropio === 48)
+    && (item.step === undefined || housingSteps.includes(item.step))
     && (item.photos === undefined || (Array.isArray(item.photos) && item.photos.length <= photos.length && item.photos.every(id => validPhotos.has(id))));
 }
 
@@ -194,9 +197,12 @@ export async function POST(request: Request) {
     || (payload.selected !== "" && !validPhotos.has(payload.selected))) return new Response(null, { status: 400 });
 
   const latest = payload.history.at(-1) as Turn;
+  if (containsDni(payload.summary) || payload.history.some((turn: Turn) => containsDni(turn.text))) {
+    return Response.json({ ...housingAnswers.dni, techoPropio: "program", summary: "" }, { headers: { "Cache-Control": "no-store" } });
+  }
   const catalogAnswer = catalogReply(latest.text, payload.selected, payload.history.slice(0, -1));
-  if (catalogAnswer.techoPropio && !catalogAnswer.photos?.length) {
-    const summary = [payload.summary, latest.text].filter(Boolean).join("\n").slice(-800);
+  if (catalogAnswer.techoPropio) {
+    const summary = housingSummary(catalogAnswer);
     return Response.json({ ...catalogAnswer, summary }, { headers: { "Cache-Control": "no-store" } });
   }
 
